@@ -1,0 +1,7 @@
+true effect (simulator), relative: +0.0%
+stopped at a chance of 95%, day 14 only: 103 of 2,000 (5.1%, [4.3%, 6.2%])
+stopped at a chance of 95%, any of 14 daily looks: 341 of 2,000 (17.1%, [15.5%, 18.8%])
+two-sided p < 0.05 at any of 14 daily looks, same paths: 382 of 2,000 (19.1%, [17.4%, 20.9%])
+same paths, stopped by the chance rule only: 142 of 2,000
+same paths, stopped by the p-value rule only: 183 of 2,000
+paired test on the tests only one rule stops, p (exact binomial): 0.026

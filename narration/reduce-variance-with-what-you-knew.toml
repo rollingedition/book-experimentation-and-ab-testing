@@ -1,0 +1,49 @@
+# Chapter reduce-variance-with-what-you-knew's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.cuped-by-hand]
+say = "The code takes each user's orders over the 14 test days as the outcome, and their orders over the 28 days before the test as the covariate. It computes theta from the two arms, each centred on its own mean, and the adjusted outcome. It prints the variance of the estimated difference before and after the adjustment, the share of variance removed, and the users that saving stands for. It prints the gap in pre-test orders between the arms, the unadjusted and the adjusted difference with their intervals, and the simulator's true effect last."
+
+[examples.cuped-three-ways]
+say = "The code fits the same adjustment three ways: this book's regression code, a statsmodels least squares fit with robust standard errors, and tea-tasting's covariate option. Each fit gives the treatment difference, its interval and the number of users. The three lines agree to the printed digits, and the example checks that they do."
+
+[examples.cupac]
+say = "The code fits a predictor on the features of the window from 56 to 29 days before the test, to predict the orders of the next 28 days. It applies the fitted rule to the features of the last 28 days before the test, and uses the prediction as a covariate. It prints the share of the variation the fit explains, and the correlation between the prediction and the pre-test orders. Then it prints the variance removed and the users saved by the CUPED covariate and by the predicted one, the predicted adjustment's difference, and the simulator's true effect."
+
+[examples.post-assignment-covariate]
+say = "The code uses the first-three-days covariate, the orders each user places on test days 0 to 2. Those days are part of the 14-day outcome window, and the treatment moves them. It prints how far the treatment moves that covariate, with its interval. Then it prints the unadjusted difference, the difference adjusted for pre-test orders, and the difference adjusted for both the pre-test orders and the first-three-days orders, each with its interval. It prints the shift from adding the first-three-days covariate, and the simulator's true effect comes last."
+
+[examples.post-stratify-by-city]
+say = "The code splits the test's users by city, a measure fixed before the test. It compares treatment and control inside each city and averages the differences, weighted by each city's share of users. It prints the unadjusted difference and the post-stratified difference, each with its interval and n. Then it prints the share of variance that city removes, which is the line to read, and the simulator's true effect last."
+
+[examples.cuped-in-sql]
+say = "The code loads each user's test and pre-test orders into DuckDB and asks it for each arm's count, sums, sums of squares and cross-product. From those sums alone it computes the adjusted difference and its interval. The Python estimate, computed from the users' own values, comes beside it, and the example checks that the two agree."
+
+[[blocks]]
+section = "adjust-with-cuped"
+starts = "adjusted outcome = Y"
+say = "The block gives the CUPED adjustment in two lines. The adjusted outcome is the outcome minus theta times the gap between the covariate and its mean over both arms. Theta is the covariance of the outcome and the covariate divided by the covariate's variance."
+
+[[blocks]]
+section = "regression-adjustment"
+starts = "orders = a + b"
+say = "The block gives the regression that the adjustment equals. Orders is a constant, plus b times the treatment indicator, plus c times the covariate's gap from its mean. The coefficient b is the effect, and c is one slope shared by both arms."
+
+[terms]
+"θ" = "theta"
+"σ" = "sigma"
+"OLS" = "O L S"
+"HC1" = "H C one"
+"statsmodels" = "stats models"
+"tea-tasting" = "tea tasting"
+"DuckDB" = "duck D B"
+"SQL" = "S Q L"
+"Ibis" = "eye bis"
+"Huber–White" = "Huber White"
+"WSDM" = "wisdom"
+
+[words]
+"CUPAC" = "koo-pack"
+"is_new" = "is new, as yes or no"

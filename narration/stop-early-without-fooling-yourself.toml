@@ -1,0 +1,47 @@
+# Chapter stop-early-without-fooling-yourself's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.peeking-aa]
+say = "The code takes the covariance of users' running totals from one A/A run, and simulates many A/A tests, each read at every day of its run and drawn together from that covariance. It prints the true effect, which is zero because nothing was planted. It prints the variance of one user's orders over the whole test beside the sum of the daily variances, which shows that the days are linked. Then it prints the share of tests flagged at the end and the share flagged at any daily look, each with its interval. It checks the shortcut against full-user resamples of the same run, prints their shares, and asserts that both of the shortcut's shares lie inside the check's intervals."
+
+[examples.group-sequential]
+say = "The code finds how much information each planned look carries, then the boundaries for two spending shapes, found by simulation. It prints the users per arm, the information, the information if every day added the same, and the boundaries for each shape, with the last look's boundary on its own line. Then it runs A/A tests and power runs at the planned size, and prints how many tests flag at any of the planned looks, each with its interval. It prints the mean stopping day with its interval, and the half-width at the end for the last look's boundary and for the fixed test."
+
+[examples.msprt]
+say = "The code averages a likelihood ratio over a Normal prior on the effect, reads it at each daily look, and stops a run on the first day the ratio reaches its threshold. It prints the prior scale, then how many A/A tests flag, and how many runs with the planned effect detect, each with its interval. It then runs the power runs again at several prior scales, and prints each scale's detection share with its interval. It prints the z the mixture needs at the last day, at the scale used. Last, it prints the mean stopping day with its interval, and the half-width of the confidence sequence at the end, with its runs and users per arm."
+
+[examples.asos-three-ways]
+say = "The code reads every ASOS series three ways, skips the series it cannot read, and counts each skip. It counts the experiments behind the series used. It prints how many series each rule flags, with the median day of the first flag, and the final test's count beside them. Then it picks one series that the peeking rule flags and the final test does not, by ID, and prints its experiment, variant and metric, with the highest mixture ratio that series reaches. The figure draws that series. The upper panel plots its z statistic at each checkpoint, between the two lines of a fixed test at the level. The lower panel plots its mixture ratio on a log scale, against a dashed reject line."
+
+[examples.beta-binomial]
+say = "The code checks the split of the reorder button's test first, prints its p-value, and asserts that the split passes. It prints the users in each arm and the true effect on the share who ordered. It reads the difference of the two shares twice, once with a normal approximation and once with a posterior drawn from Beta distributions, and prints an interval for each. Last, it prints the chance that the treatment beats control, and the expected loss of choosing the treatment per hundred thousand users."
+
+[examples.upworthy-prior]
+say = "The code takes one contrast per Upworthy test, the second arm's click-through rate minus the first arm's, by position. It counts the tests with two or more arms, and of those the tests with exactly two. It drops the tests flagged for an uneven split, and counts what is left. It fits a normal prior to those tests and prints its mean and its spread, beside the median standard error and the weight a test at that standard error keeps on its own estimate. It lists the largest raw effects with their shrunken values, by test ID only, and prints the mean pull on the top one percent of tests, with its interval."
+
+[examples.bayesian-peeking]
+say = "The code takes the same simulated A/A paths as the first A/A example, with a flat prior, and turns each look's z statistic into a chance to beat control. It prints the A/A tests whose chance passes the threshold at the last look, and those whose chance passes it at any daily look. Beside those it prints the tests that a two-sided p-value below the level flags on the same paths. Last, it counts the tests that only one of the two rules stops, and gives a paired p-value for that difference from an exact binomial test."
+
+[terms]
+"8 of 200 (4.0%, [2.0%, 7.7%])" = "eight of two hundred, which is four percent, with an interval from two percent to seven point seven percent,"
+"43 of 200 (21.5%, [16.4%, 27.7%])" = "forty-three of two hundred, which is twenty-one point five percent, with an interval from sixteen point four to twenty-seven point seven percent,"
+"ASOS" = "A S O S"
+"ASOS.com" = "A S O S dot com"
+"α" = "alpha"
+"+/-" = "plus or minus"
+"z-statistic" = "z statistic"
+"DeMets" = "de Mets"
+"036afc" = "zero three six a f c"
+"+/-0.034" = "plus or minus zero point zero three four"
+"+/-0.035" = "plus or minus zero point zero three five"
+"+/-0.053" = "plus or minus zero point zero five three"
+"+0.0%" = "zero percent"
+"10.0" = "ten"
+"6.0" = "six"
+"35.0" = "thirty-five"
+"1.000" = "one"
+"0.50" = "zero point five"
+
+[words]

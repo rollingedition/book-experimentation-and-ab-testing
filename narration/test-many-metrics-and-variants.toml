@@ -1,0 +1,45 @@
+# Chapter test-many-metrics-and-variants's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.twenty-metrics]
+say = "The code checks the split of one simulated test of 40,000 users, then reads its twenty metrics. Two have planted effects, and it prints each one's estimate beside its true effect. It then draws 500 resampled tests from that one run and counts how many have a false win among the null metrics, first with no correction and then with three corrections: Bonferroni, Holm and Benjamini-Hochberg. Each count comes with its share and a 95% interval. With no correction it is {{out:twenty-metrics:uncorrected, false wins (any null metric) in 500 tests}}."
+
+[examples.correction-checks]
+say = "The code takes the twenty p-values of its own simulated run and adjusts them by hand for three corrections: Bonferroni, Holm and Benjamini-Hochberg. It asserts that its results equal those of the library functions and of the scipy and statsmodels versions. Then it prints how many metrics are significant at 5% under each method, and draws the sorted p-values against each method's threshold for its rank."
+
+[examples.guardrail-non-inferiority]
+say = "The code reads the reorder-button test's own users and prints the primary's estimate again, so that chapter 1's numbers are the ones checked. Then it reads each guardrail, delivery minutes per order and cancellation rate. For each one it prints the simulator's true effect, the plan's margin, the upper end of its 95% interval, which makes a one-sided test at 2.5%, and whether it passes. The decision that the plan's rule gives on this run is {{out:guardrail-non-inferiority:decision by the plan's rule}}. The example also asserts that a clear primary with a failed guardrail gives {{out:guardrail-non-inferiority:decision if the primary is clear and a guardrail fails}}."
+
+[examples.three-variants]
+say = "The code reads a test of three arms, a control and two banners, and checks their split. It compares each banner with control and prints each difference with its 97.5% Bonferroni interval, its Holm-adjusted p-value as the decision, and the simulator's true effect beside them. The first banner's Holm-adjusted p-value is under 0.05 and its interval excludes zero, and the second banner's interval includes zero."
+
+[examples.bandit-vs-fixed]
+say = "The code runs 1,000 repetitions of a test in which 2,000 users arrive each day for 20 days, under two designs. In batched Thompson sampling, each day's users are split by the posterior chance that treatment's rate is higher, with the posteriors updated once a day. In the fixed design, each day's users are split half and half. For each design it prints the expected orders lost against the better arm, the bias of the final estimate, and the width of its naive interval, each with its interval over the repetitions. It then runs both designs with no effect and prints how often the naive interval excludes zero: {{out:bandit-vs-fixed:batched Thompson sampling, no effect, naive interval excludes zero in 1,000 repetitions}} for the bandit, against {{out:bandit-vs-fixed:fixed split, no effect, interval excludes zero in 1,000 repetitions}} for the fixed split."
+
+[examples.segment-search]
+say = "The code takes the A/A run of the aa-split test, where no segment has a real effect, and checks its split. It makes 500 random splits of the run's users, and on each split it reads one segment named before the data and then fifteen segments. It prints how many splits find a significant segment: for the named segment alone, for any of the fifteen with no correction, and for any of the fifteen with Holm's correction. Each count comes with its share and interval."
+
+[terms]
+"(41.0%, [36.8%, 45.4%])" = ", forty-one percent, with an interval from thirty-six point eight to forty-five point four percent,"
+"SRM" = "S R M"
+"banner_a" = "banner A"
+"banner_b" = "banner B"
+"CC BY" = "Creative Commons attribution"
+"scipy" = "sigh pie"
+"statsmodels" = "stats models"
+"n 20,122 and 19,878" = "n for control twenty thousand one hundred and twenty-two and for treatment nineteen thousand eight hundred and seventy-eight"
+"+0.000 orders per user" = "zero orders per user"
+"+6.0%" = "plus six percent"
+"10.0%" = "ten percent"
+"-0.0000 (rate)" = "zero, as a rate"
+"400.0 orders (95% interval 400.0 to 400.0, 1,000 repetitions)" = "four hundred orders in every repetition, with no interval"
+"0.0160 (rate) (95% interval 0.0160 to 0.0160, 1,000 repetitions)" = "zero point zero one six zero, as a rate, the same in every repetition, with no interval"
+"-0.0000 minutes per order" = "zero minutes per order"
+"1.0000 minutes per order" = "one minute per order"
+"+0.0000 share of placed orders" = "zero percent of placed orders"
+"0.0050 share of placed orders" = "zero point five percent of placed orders"
+"+0.0021 share of placed orders" = "zero point two one percent of placed orders"
+
+[words]

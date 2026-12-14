@@ -1,0 +1,13 @@
+series in the archive: 396
+series used: 330
+experiments behind the series used: 72
+series skipped, treatment count falls: 8
+series skipped, missing variance: 34
+series skipped, fewer than three looks: 24
+flagged by peeking, every checkpoint: 208 of 330 (63.0%); median day of the first flag: 6.0
+flagged by three planned looks: 100 of 330 (30.3%); median day of the first flag: 35.0
+flagged by always-valid mixture: 67 of 330 (20.3%); median day of the first flag: 7.5
+flagged by the final test alone: 92 of 330 (27.9%)
+figure series: experiment 036afc, variant 2, metric 1
+figure series, highest mixture ratio: 0.6
+figure: figures/asos-series-and-sequence.svg

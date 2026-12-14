@@ -1,0 +1,4 @@
+A/A tests: 1,000
+n per arm: 20,000
+tests with p below 0.05: 54
+share with p below 0.05: 5.4% (95% interval [4.2%, 7.0%])

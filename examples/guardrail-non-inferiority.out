@@ -1,0 +1,17 @@
+users per arm: control 19,912, treatment 20,088
+split check (SRM), p: 0.379
+primary, orders per user: +0.033 [+0.010, +0.056], n 19,912 and 20,088
+primary interval above zero: yes
+true effect (simulator), orders_per_user: +0.030 orders per user
+delivery_minutes_per_order: +0.0029 [-0.0755, +0.0813], n 19,912 and 20,088
+delivery_minutes_per_order, true effect (simulator): -0.0000 minutes per order
+delivery_minutes_per_order, margin (plan): 1.0000 minutes per order
+delivery_minutes_per_order, upper end of 95% interval (one-sided 2.5% test): +0.0813 minutes per order
+delivery_minutes_per_order, passes non-inferiority: yes
+cancellation_rate: -0.0012 [-0.0046, +0.0021], n 19,912 and 20,088
+cancellation_rate, true effect (simulator): +0.0000 share of placed orders
+cancellation_rate, margin (plan): 0.0050 share of placed orders
+cancellation_rate, upper end of 95% interval (one-sided 2.5% test): +0.0021 share of placed orders
+cancellation_rate, passes non-inferiority: yes
+decision by the plan's rule: ship
+decision if the primary is clear and a guardrail fails: stop

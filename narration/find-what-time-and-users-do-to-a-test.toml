@@ -1,0 +1,44 @@
+# Chapter find-what-time-and-users-do-to-a-test's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.effect-by-exposure-day]
+say = "The code runs the home feed's test and checks the split first. It prints each day's relative effect twice: counted from each user's first exposure, and by calendar day. Each line gives the estimate with its interval and the two arm sizes, beside the simulator's expected effect for that day. Then it draws the figure, with each day's estimate as a dot with its interval, the expected effect as a dashed line, and one panel for each way of counting days."
+
+[examples.two-week-vs-long-run]
+say = "The code runs the same test and compares three estimates, all in relative orders per user: the two-week estimate from each user's own first exposure, the eight-week estimate over the whole test, and the long-run truth from the plan. It prints each window's truth beside its estimate, with the interval and the arm sizes."
+
+[examples.user-level-vs-global]
+say = "The code runs the user-level test of the delivery discount, after its split check. It prints the user-level estimate with its interval, then three truths: the user-level one, the global one from the all-treated and all-control worlds, and the gap between them. After the truths, it prints the expected delivery minutes at the lunch hour in the all-control and all-treated worlds, and then the gap between the test's two arms at that hour. It draws four lines for every hour of the day: the two worlds dashed, and the test's two arms solid."
+
+[examples.cluster-power]
+say = "The code takes two weeks of simulated orders from the reorder button's population and gives their mean and spread. It estimates the ICC and the design effect, and then gives the users that randomising by user needs, the cities per arm that randomising by city needs, and the cities per arm if each city had unlimited users. It also simulates a test with only three cities, at two weeks and at eight weeks, and prints the share of those tests that find a five percent effect."
+
+[examples.switchback]
+say = "The code fixes a schedule that treats each city on half its days, so it prints no split check. It reads the delivery discount over fourteen days and fits the estimate within each city and day. It prints the number of blocks in each arm, that estimate with its interval, the p-value from re-drawing the schedule, and the global truth."
+
+[examples.carryover]
+say = "The code runs a small courier queue model, separate from the app's simulator, with a switchback schedule over several cities. It prints the model's true effect in minutes, computed on the same orders with every hour treated and with none. Then it prints the estimate with and without a one-hour wash-out, each with its interval, its bias and the share of orders the wash-out drops."
+
+[[blocks]]
+section = "cities-as-clusters"
+starts = "design effect = 1 + (users per city"
+say = "The block gives the design effect for users in one city. It is one plus the number of users per city less one, times the intracluster correlation, which is the share of a user's variance that lies between cities. Users randomised by city need this many times the users that randomising by user needs, for a fixed number of users in each city."
+
+[terms]
+"[0.00020, 0.03811]" = "from zero point zero zero zero two to zero point zero three eight"
+"min" = "minutes"
+"SUTVA" = "S U T V A"
+"ICC" = "I C C"
+"t interval" = "Student's t interval"
+
+[words]
+"Athey" = "AY-thee"
+"Hemming" = "HEM-ing"
+"Johari" = "Jo-HAR-ee"
+"Bojinov" = "Boh-YEE-nov"
+"Hohnhold" = "HONE-hold"
+"Sadeghi" = "sah-DAY-ghee"
+"Sigerson" = "SIG-er-son"
+"Kahan" = "KAH-han"

@@ -1,0 +1,30 @@
+schema = 1
+name = "delivery-discount"
+title = "A delivery discount, tested by user and globally"
+hypothesis = "A delivery discount raises orders per user for treated users, and its global effect (every city treated) is smaller because couriers are shared."
+owner = "product team"
+unit = "user"
+analysis_unit = "user"  # user (user-level test); the global effect is computed from the three worlds in the simulator
+hash_salt = "delivery-discount"
+arms = ["control", "treatment"]
+shares = [0.5, 0.5]
+population = "users across the three cities; the user-level test assigns by hash, the global effect is all treated minus all control"
+population_size = 40000
+start_day = 0
+duration_days = 14
+whole_weeks = true
+trigger = "none"
+exposure_event = "home_screen_shown"
+primary_metric = "orders_per_user"
+guardrail_metrics = ["delivery_minutes_per_order", "cancellation_rate"]
+other_metrics = ["users_ordering", "sessions_per_user", "basket_cents_per_order"]
+covariates = ["orders_pre_28d", "sessions_pre_28d", "city", "platform"]
+alpha = 0.05
+sizing = "none"  # not sized: 40,000 users by hand; chapter 4 says what they detect (plan 11, decision 5)
+looks = 1
+stopping_rule = "read once, after day 13; no early reads"
+decision_rule = "ship if the primary's interval is above zero and each guardrail is within its margin; iterate if the primary is positive but the interval includes zero; stop otherwise"
+
+[guardrail_margins]                      # fixed before data; non-inferiority margins (chapter 8)
+delivery_minutes_per_order = 1.0
+cancellation_rate = 0.005

@@ -1,0 +1,9 @@
+test days: 14
+control users: 19,912
+control sessions: 433,263
+control sessions per user: 21.759
+control orders: 11,796
+treatment users: 20,088
+treatment sessions: 433,140
+treatment sessions per user: 21.562
+treatment orders: 12,558

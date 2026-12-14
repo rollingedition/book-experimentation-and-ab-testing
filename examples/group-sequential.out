@@ -1,0 +1,14 @@
+users per arm: 25,000
+information at each look, share of the last: 0.381, 0.650, 1.000
+information at each look if every day added the same, share of the last: 0.214, 0.429, 1.000
+boundary, O'Brien-Fleming-type spending: 3.193, 2.451, 2.021
+boundary, Pocock-type spending: 2.243, 2.331, 2.302
+boundary at the last look, O'Brien-Fleming-type: 2.021
+true effect (simulator), relative, A/A: +0.0%
+false wins, any of 3 looks, spending: 88 of 2,000 (4.4%, [3.6%, 5.4%])
+true effect (simulator), relative, power runs: +5.0%
+power, any of 3 looks: 1,639 of 2,000 (82.0%, [80.2%, 83.6%])
+power, fixed test at day 14: 1,648 of 2,000 (82.4%, [80.7%, 84.0%])
+stopping day, runs that stop early or at day 14: 10.0 (n = 2,000, 95% interval [9.8, 10.2])
+half-width at day 14, relative, last planned look's boundary: +/-0.035 (n = 25,000 per arm)
+half-width at day 14, relative, fixed test: +/-0.034 (n = 25,000 per arm)

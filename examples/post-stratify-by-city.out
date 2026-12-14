@@ -1,0 +1,4 @@
+unadjusted, diff: +0.008 orders per user, interval [-0.013, 0.028], n = 50,000
+post-stratified by city, diff: +0.008 orders per user, interval [-0.013, 0.029], n = 50,000
+share of variance removed by city: 0.1%
+true effect (simulator): +0.024 orders per user

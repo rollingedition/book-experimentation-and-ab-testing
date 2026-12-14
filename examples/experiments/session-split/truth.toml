@@ -1,0 +1,7 @@
+schema = 1
+experiment = "session-split"
+loads_from = "baseline"
+# Only the planted relative effect is stored here; the expected means come from world.expected_means.
+
+[truth.orders_per_user]
+relative = 0.0

@@ -1,0 +1,13 @@
+slug = "experimentation-and-ab-testing"
+title = "Experimentation and A/B Testing"
+subtitle = "Design, run and read controlled experiments on a product, from a split you can check to a readout that makes the call."
+summary = "Teaches how to design, run and read controlled experiments: randomisation you can check, tests sized before they start, metrics and variance reduction, early looks, many metrics and variants, novelty, interference and features that reach only some users. Follows one simulated grocery-delivery app, whose true effects are known, from a rough first test to the call."
+status = "live"
+level = "foundations"
+reader = "For someone asked to run or read an A/B test who was never taught how."
+skills = ["experimentation", "causal-inference", "model-evaluation"]
+areas = ["data-science"]
+line = "main"
+core_libraries = []
+expert_reviewer = ""
+sponsor = ""

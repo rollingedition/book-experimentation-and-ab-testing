@@ -1,0 +1,35 @@
+# Chapter size-a-test-before-it-starts's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.sample-size-by-hand]
+say = "The code takes the 28 days before the test as its planning window and halves them into two 14-day windows, which give one mean and one standard deviation of orders per user. It sizes a 5% relative effect with the formula and with statsmodels, and asserts that the two agree. Then it sizes a rate; it checks that the free-delivery-threshold plan has the users that the formula needs; and it computes the reorder button's minimum detectable effect at 20,000 users per arm. It asks tea-tasting for the detectable effect twice: on the test's own users, {{out:sample-size-by-hand:tea-tasting, relative effect detectable at 80% power}}, and on the planning data, {{out:sample-size-by-hand:tea-tasting, relative effect detectable at 80% power, pre-period data at 50,000 users}}."
+
+[examples.power-by-simulation]
+say = "The code draws 1,000 simulated tests at each of three sizes, each one a fresh sample of the reorder button's population, and counts how many come out significant, with a 95% interval for each share. It prints each share beside the formula's power at the same size, and the formula's power at 5,000 and at 50,000 users per arm, the two ends of the figure. Then it draws the figure: the formula's curve, the three simulated shares, and a dashed line at the planned size."
+
+[examples.asos-variances]
+say = "The code reads the ASOS dataset, keeps each series at its final checkpoint, and counts the series it skips for an empty control variance. For each of the four metrics it prints the median variance over the series it uses, and the median users per arm that a 1% lift needs at 80% power."
+
+[examples.underpowered-wins]
+say = "The code runs 1,000 simulated tests at each of four sizes and keeps the significant ones. For each size it prints how many were significant, the average of their estimates divided by the simulator's true effect, each with a 95% interval, and how many of the significant estimates point the wrong way."
+
+[[blocks]]
+section = "sample-size-by-formula"
+starts = "n = 2 × (z_(α/2) + z_β)"
+say = "The block gives the formula for users per arm. It is two times the square of the sum of two normal quantiles, one for the level and one for the power, times the variance of one user's outcome, divided by the square of the absolute effect to detect."
+
+[terms]
+"MDE" = "M D E"
+"z_(α/2)" = "z alpha over two"
+"z_β" = "z beta"
+"z_" = "z"
+"SD" = "standard deviation"
+"α/2" = "alpha over two"
+"NormalIndPower" = "normal independent power"
+"ASOS" = "A S O S"
+"tea-tasting" = "tea tasting"
+
+[words]
+"n" = "sample of"

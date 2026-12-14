@@ -1,0 +1,19 @@
+pre-period, orders per user over 14 days, mean: 0.577
+pre-period, orders per user over 14 days, SD: 1.152
+effect to detect, orders per user: 0.029
+pre-period, busiest weekday, orders per user per day: Saturday 0.045
+pre-period, quietest weekday, orders per user per day: Sunday 0.034
+planning halves and test start on a Monday: yes
+means, users per arm, formula: 24,984
+means, users per arm, statsmodels: 24,984
+rate, users ordering in 14 days, before the test: 0.310
+rate, users per arm for a 5% relative effect: 14,166
+free-delivery-threshold, users needed for 5% at 80% power, both arms: 49,968
+free-delivery-threshold, users planned, both arms: 50,000
+reorder-button, minimum detectable effect at 20,000 per arm, relative: 5.6%
+reorder-button, power for a 5% effect on the planning mean at 20,000 per arm: 0.71
+tea-tasting, users in the data: 50,000
+tea-tasting, relative effect detectable at 80% power: 4.8%
+tea-tasting, test data (both arms), orders per user over 14 days, mean: 0.608
+tea-tasting, test data (both arms), orders per user over 14 days, SD: 1.176
+tea-tasting, relative effect detectable at 80% power, pre-period data at 50,000 users: 5.0%

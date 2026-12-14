@@ -1,0 +1,6 @@
+tea-tasting RatioOfMeans difference: +0.0001 orders per session
+tea-tasting RatioOfMeans 95% interval: [-0.0009, 0.0011], n = 24,856 and 25,144 users
+delta method difference: +0.0001 orders per session
+delta method 95% interval: [-0.0009, 0.0011], n = 24,856 and 25,144 users
+true effect (simulator), orders per session: +0.0011 orders per session
+largest gap between the interval ends: 0.000000 orders per session

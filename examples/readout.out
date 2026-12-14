@@ -1,0 +1,22 @@
+users per arm: control 24,856, treatment 25,144
+split check (SRM), p: 0.198
+covariate balance, orders_pre_28d (standardised difference): -0.017
+covariate balance, sessions_pre_28d (standardised difference): +0.014
+covariate balance, city Harbour (standardised difference): +0.002
+covariate balance, city Hill (standardised difference): -0.014
+covariate balance, platform Android (standardised difference): +0.003
+covariate balance, platform web (standardised difference): +0.007
+primary, unadjusted, orders per user: +0.008 [-0.013, +0.028], n 24,856 and 25,144
+primary, adjusted on the plan's four covariates, orders per user: +0.021 [+0.005, +0.037], n 24,856 and 25,144
+primary interval above zero: yes
+delivery_minutes_per_order: +0.003 [-0.067, +0.074], n 24,856 and 25,144
+delivery_minutes_per_order, margin (plan): +1.000 minutes per order
+delivery_minutes_per_order, upper end below margin: yes
+cancellation_rate: +0.001 [-0.002, +0.004], n 24,856 and 25,144
+cancellation_rate, margin (plan): +0.005 share of placed orders
+cancellation_rate, upper end below margin: yes
+revenue_cents_per_user, relative: -3.1% (95% interval [-8.1%, +1.8%]), n = 24,856 and 25,144
+revenue_cents_per_user, margin (plan): -2.0% relative
+revenue_cents_per_user, lower end above margin: no
+decision by the plan's rule: stop
+true effect (simulator), primary, orders per user: +0.024 orders per user, +4.0% of the expected control mean

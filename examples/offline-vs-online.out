@@ -1,0 +1,9 @@
+incumbent, top-1 correct on held-out stock-outs: 2,031 of 5,000 (40.6%, [39.3%, 42.0%])
+new model, top-1 correct on held-out stock-outs: 2,549 of 5,000 (51.0%, [49.6%, 52.4%])
+offline gain, relative: +25.5% (95% interval [+20.7%, +30.3%]), n = 5,000 and 5,000
+users per arm: control 19,929, treatment 20,071
+split check (SRM), p: 0.478
+online, triggered users, relative: +1.0% (95% interval [-5.1%, +7.1%]), n = 1,102 and 1,147
+online, all assigned users, diluted, relative: +2.4% (95% interval [-1.4%, +6.3%]), n = 19,929 and 20,071
+true effect (simulator), triggered users: +0.259 orders per user, +9.9% of the triggered control mean (2.620)
+true effect (simulator), all assigned users: +0.015 orders per user, +2.4% of the expected control mean

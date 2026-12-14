@@ -1,0 +1,13 @@
+true effect (simulator): +0.030 orders per user
+significant at 2,500 per arm, of 1,000 tests: 153 (15.3% [13.2%, 17.7%])
+mean exaggeration, significant tests at 2,500 per arm: 2.60x [2.43, 2.76], n 153 significant
+wrong sign among significant tests at 2,500 per arm: 5 of 153 significant (3.3% [1.4%, 7.4%])
+significant at 5,000 per arm, of 1,000 tests: 234 (23.4% [20.9%, 26.1%])
+mean exaggeration, significant tests at 5,000 per arm: 2.02x [1.97, 2.07], n 234 significant
+wrong sign among significant tests at 5,000 per arm: 0 of 234 significant (0.0% [0.0%, 1.6%])
+significant at 10,000 per arm, of 1,000 tests: 439 (43.9% [40.9%, 47.0%])
+mean exaggeration, significant tests at 10,000 per arm: 1.47x [1.45, 1.50], n 439 significant
+wrong sign among significant tests at 10,000 per arm: 0 of 439 significant (0.0% [0.0%, 0.9%])
+significant at 25,000 per arm, of 1,000 tests: 809 (80.9% [78.3%, 83.2%])
+mean exaggeration, significant tests at 25,000 per arm: 1.10x [1.08, 1.12], n 809 significant
+wrong sign among significant tests at 25,000 per arm: 0 of 809 significant (0.0% [0.0%, 0.5%])

@@ -1,0 +1,5 @@
+intervals: 1,000
+n per arm: 20,000
+true effect (simulator): +0.030 orders per user
+intervals covering the true effect: 939
+share covering the true effect: 93.9% (95% interval [92.2%, 95.2%])

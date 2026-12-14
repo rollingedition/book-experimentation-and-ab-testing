@@ -1,0 +1,10 @@
+control orders per user: 0.592
+treatment orders per user: 0.625
+difference: +0.033 orders per user
+relative difference: +5.5%
+95% interval: [0.010, 0.056]
+n: 19,912 control, 20,088 treatment
+p-value: 0.005
+scipy p-value (Welch): 0.005
+true effect (simulator): +0.030 orders per user
+true effect (simulator), relative: +5.0%

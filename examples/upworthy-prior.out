@@ -1,0 +1,19 @@
+tests with two or more arms: 4,873
+tests with exactly two arms: 127
+flagged for an uneven split, p < 0.001, dropped: 753
+tests used for the prior: 4,120
+prior mean, points of click-through rate: -0.04
+prior spread (SD), points: 0.50
+median standard error of a test's contrast, points: 0.27
+weight on a test's own estimate, median standard error: 0.77
+test 530e906bff24f84145000005: raw +4.57, shrunk +1.99
+test 534beea75d4dbe6254000005: raw +3.81, shrunk +1.65
+test 535fb34f20efd9acae000033: raw +3.64, shrunk +1.20
+test 5356b47475478fe7b1000004: raw +3.30, shrunk +1.58
+test 5310d54c10a5f2d06c000062: raw +2.62, shrunk +1.46
+test 51df137041a9d49920000ff8: raw +2.57, shrunk +1.10
+test 51d714de97c77c10a500563b: raw +2.42, shrunk +1.08
+test 5329fee28bf2b360b5000012: raw +2.32, shrunk +0.85
+test 533335b8c3a942959300001b: raw +2.10, shrunk +1.25
+test 51ddc3d2853e745ddb00034d: raw +2.07, shrunk +1.10
+raw minus shrunk, top 1%, points: 0.94 (n = 42, 95% interval [0.78, 1.10])

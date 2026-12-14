@@ -1,0 +1,13 @@
+control mean: 0.592
+treatment mean: 0.625
+control n: 19,912
+treatment n: 20,088
+difference: +0.033 orders per user
+standard error: 0.012 orders per user
+t statistic: 2.80
+degrees of freedom: 39,968.4
+difference 95% interval: [0.010, 0.056]
+p-value: 0.005
+scipy t statistic: 2.80
+scipy p-value (Welch): 0.005
+normal approximation p-value: 0.005

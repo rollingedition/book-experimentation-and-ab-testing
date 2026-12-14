@@ -1,0 +1,7 @@
+difference: +0.033 orders per user
+Welch 95% interval: [0.010, 0.056]
+relabellings: 5,000
+permutation p-value (by hand): 0.004
+scipy permutation p-value: 0.008
+Welch p-value: 0.005
+Monte Carlo standard error of the gap: 0.002

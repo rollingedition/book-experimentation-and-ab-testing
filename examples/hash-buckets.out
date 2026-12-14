@@ -1,0 +1,12 @@
+users: 40,000
+salt reorder-button, control users: 19,912 (49.8%)
+salt reorder-button, treatment users: 20,088 (50.2%)
+salt reorder-button-2, control users: 20,087 (50.2%)
+salt reorder-button-2, treatment users: 19,913 (49.8%)
+salt reorder-button-3, control users: 19,941 (49.9%)
+salt reorder-button-3, treatment users: 20,059 (50.1%)
+users whose arm changes when the salt changes: 49.9% (19,963 of 40,000)
+checkout layer, payment-form test users: 9,993
+checkout layer, delivery-slot test users: 9,927
+checkout layer, users in both: 0
+checkout treatment users also in ranking treatment: 50.2% (10,087 of 20,080)

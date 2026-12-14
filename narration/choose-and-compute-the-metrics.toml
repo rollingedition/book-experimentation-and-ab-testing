@@ -1,0 +1,47 @@
+# Chapter choose-and-compute-the-metrics's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.reorder-button-metrics]
+say = "The code runs the reorder button's test over its 14 test days and prints, for each arm, its sessions per user, its basket cents per order and its share of users who ordered. Each is labelled with its kind: a mean, a ratio or a rate. Then it prints the difference between the arms with its interval, and the simulator's true effect. The difference in sessions per user is {{out:reorder-button-metrics:difference sessions_per_user (mean)}}, and the simulator's true effect is {{out:reorder-button-metrics:true effect (simulator), sessions_per_user}}."
+
+[examples.delta-method]
+say = "The code checks the split first, then computes the difference in basket cents per order between the arms. It gives the difference its interval by the delta method, a bootstrap interval that resamples users, and the simulator's true effect in cents per order. It then checks the bootstrap against scipy's percentile method on a smaller sample of users, and asserts that the two ends of the intervals agree to a tenth of their width. The delta-method interval is {{out:delta-method:difference, delta-method 95% interval}}, the bootstrap interval is {{out:delta-method:difference, bootstrap 95% interval}}, and the simulator's true effect is {{out:delta-method:true effect (simulator)}}."
+
+[examples.ratio-of-means-check]
+say = "The code runs tea tasting's ratio of means on orders per session for the free-delivery test, and prints its interval beside the interval from the delta method. The two intervals agree to four decimal places, and the example asserts that they agree to a millionth. The largest gap between their ends is {{out:ratio-of-means-check:largest gap between the interval ends}}. It then prints the simulator's true effect on orders per session, which lies inside the delta-method interval."
+
+[examples.capping]
+say = "The code sets a cap at the 99th percentile of user-days with an order in the history before the test. Then it prints the difference in revenue per user between the arms, with and without the cap, and after each difference the simulator's true effect on the same users under the same metric. Each interval covers its own truth. The cap is {{out:capping:cap}}, and the capped interval is {{out:capping:width of the capped interval as a share of the uncapped one}} as wide as the uncapped one."
+
+[examples.wrong-unit-aa]
+say = "The code makes 4,000 A/A splits, each one assigning every user to an arm by a coin, so the true effect is zero. It analyses each split twice on the same metric, orders per session: once per user, with users as the units, and once per session, treating each session as an independent observation. It counts the splits that flag a difference at the 5% level, with an interval for each count, and prints the variance ratio between the two analyses. Analysed per user, the count is {{out:wrong-unit-aa:analysed per user}}. Analysed per session, it is {{out:wrong-unit-aa:analysed per session}}."
+
+[[blocks]]
+section = "one-primary-metric-decided-first"
+starts = "primary_metric = \"orders_per_user\""
+say = "The block is the part of the free-delivery plan that sets its metrics. It names orders per user as the primary metric, three guardrails, and four other metrics that are read but do not decide. Below the list, in the same block, are the margins: one minute for delivery time per order, 0.005 for the cancellation rate, and minus two percent for revenue per user, all fixed before the data."
+
+[[blocks]]
+section = "ratio-metrics-and-the-delta-method"
+starts = "Var(R) ≈ var(e)"
+say = "The formula gives the variance of a ratio. It is the variance of each user's residual, which is the user's cents minus the ratio times the user's orders, divided by the number of users times the square of the average orders per user. Read it in words: the spread of the residuals, scaled by the size of the test, gives the spread of the ratio."
+
+[[tables]]
+section = "kinds-of-metric"
+starts = "| Kind |"
+say = "The table has four columns: the kind of metric, what each user contributes to it, how the arm's value is computed from those contributions, and an example from this chapter. The three kinds are the mean per user, the ratio and the rate. Each row says what one user adds, so that the reader can see which metric is one total averaged over users and which divides one total by another."
+
+[terms]
+"+0.0000" = "zero"
+"KDD" = "K D D"
+"BCa" = "B C A"
+"MetricSpec" = "metric spec"
+"RatioOfMeans" = "ratio of means"
+"tea-tasting" = "tea tasting"
+
+[words]
+"wrong-unit-aa" = "wrong unit A A"
+"aa-split" = "A A split"
+"METRICS" = "metrics"

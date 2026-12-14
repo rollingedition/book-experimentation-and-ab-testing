@@ -1,0 +1,7 @@
+true effect (queue model): -1.2 min
+switchback, no wash-out: -0.8 min (95% interval [-0.9, -0.7]), n = 672 treated and 672 control blocks
+bias, no wash-out: +0.4 min
+share of orders dropped, no wash-out: 0.0%
+switchback, one-hour wash-out: -1.1 min (95% interval [-1.2, -1.0]), n = 672 treated and 672 control blocks
+bias, one-hour wash-out: +0.1 min
+share of orders dropped, one-hour wash-out: 12.7%

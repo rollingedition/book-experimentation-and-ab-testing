@@ -1,0 +1,30 @@
+schema = 1
+name = "home-feed"
+title = "A redesigned home feed, read over 56 days"
+hypothesis = "The redesigned home feed raises orders per user, and its effect changes with time since first exposure."
+owner = "product team"
+unit = "user"
+analysis_unit = "user"
+hash_salt = "home-feed"
+arms = ["control", "treatment"]
+shares = [0.5, 0.5]
+population = "30,000 established users (first exposure day 0) and 10,000 lapsed users (first exposure uniform on days 0 to 6)"
+population_size = 40000
+start_day = 0
+duration_days = 56  # 56 days, to separate novelty and learning from the long run
+whole_weeks = true
+trigger = "none"
+exposure_event = "home_screen_shown"
+primary_metric = "orders_per_user"
+guardrail_metrics = ["delivery_minutes_per_order", "cancellation_rate"]
+other_metrics = ["users_ordering", "sessions_per_user", "basket_cents_per_order"]
+covariates = ["orders_pre_28d", "sessions_pre_28d", "city", "platform"]
+alpha = 0.05
+sizing = "none"  # not sized: 40,000 users by hand; chapter 4 says what they detect (plan 11, decision 5)
+looks = 1
+stopping_rule = "read once, after day 55; no early reads"
+decision_rule = "ship if the primary's interval is above zero and each guardrail is within its margin; iterate if the primary is positive but the interval includes zero; stop otherwise"
+
+[guardrail_margins]                      # fixed before data; non-inferiority margins (chapter 8)
+delivery_minutes_per_order = 1.0
+cancellation_rate = 0.005

@@ -1,0 +1,9 @@
+theta: 0.365
+variance of the raw difference: 0.000111
+variance of the adjusted difference: 0.000067
+share of variance removed: 39.4%
+users saved for the same precision: 19,703 of 50,000
+pre-test orders per user, treatment minus control: -0.035
+unadjusted difference: +0.008 orders per user, interval [-0.013, 0.028], n = 50,000
+CUPED-adjusted difference: +0.020 orders per user, interval [0.004, 0.036], n = 50,000
+true effect (simulator): +0.024 orders per user

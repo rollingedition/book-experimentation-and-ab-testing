@@ -1,0 +1,13 @@
+schema = 1
+experiment = "new-checkout"
+loads_from = "baseline"
+# Only the planted relative effect is stored here; the expected means come from world.expected_means.
+
+[truth.orders_per_user]
+relative = 0.020
+absolute = 0.012
+baseline = 0.598
+note = "non-crash treatment users"
+
+# The intent-to-treat effect is not stored: it depends on the sampled population (the crashing users in it), so
+# crash-bias takes it from world.expected_means over that population.

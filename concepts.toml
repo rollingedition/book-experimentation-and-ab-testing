@@ -1,0 +1,720 @@
+# The terms this book defines, each quoted from its own sentence (writing standards W-77 to W-80).
+# One block per concept, grouped by chapter in order. Each block: [[concepts]], its fields, then [concepts.relations]
+# when it has any. A later chapter's concepts are appended at the end of the file.
+
+context = "experimentation"                  # the context of every concept below that names none of its own
+
+# Chapter 1, test-one-change-on-the-app
+
+[[concepts]]
+id = "experiment"
+term = "Experiment"
+definition = "An experiment is a planned test of one change, written down before its data, in which who gets the change is left to chance."
+section = "the-app-and-the-question"
+
+[[concepts]]
+id = "ab-test"
+term = "A/B test"
+aliases = ["controlled experiment"]
+definition = "An A/B test, or controlled experiment, assigns users at random to the unchanged app or to the change, and compares a metric chosen before the test starts."
+section = "the-app-and-the-question"
+
+[concepts.relations]
+same-as = ["search-and-recommendation/ab-test"]
+broader = ["experiment"]
+
+[[concepts]]
+id = "arm"
+term = "Arm"
+definition = "An arm is one of the groups that assignment puts users into."
+section = "the-app-and-the-question"
+
+[[concepts]]
+id = "control"
+term = "Control"
+aliases = ["control arm"]
+definition = "The control is the arm that keeps the app as it is"
+section = "the-app-and-the-question"
+
+[concepts.relations]
+close-to = ["search-and-recommendation/control"]
+broader = ["arm"]
+
+[[concepts]]
+id = "treatment"
+term = "Treatment"
+aliases = ["treatment arm"]
+definition = "the treatment is the arm that gets the change"
+section = "the-app-and-the-question"
+
+[concepts.relations]
+close-to = ["search-and-recommendation/treatment"]
+broader = ["arm"]
+
+[[concepts]]
+id = "unit"
+term = "Unit"
+aliases = ["unit of randomisation", "randomisation unit"]
+definition = "The unit is the thing the test assigns."
+section = "the-app-and-the-question"
+
+[[concepts]]
+id = "potential-outcome"
+term = "Potential outcome"
+context = "causal-inference"
+definition = "Each user has two potential outcomes: the orders the user would place with the button, and the orders the user would place without it."
+section = "the-app-and-the-question"
+
+[[concepts]]
+id = "decision-rule"
+term = "Decision rule"
+definition = "A decision rule is the line in the plan that says what the team does for each outcome: ship, iterate or stop."
+section = "what-the-first-readout-shows"
+
+[[concepts]]
+id = "readout"
+term = "Readout"
+definition = "A test ends in a readout, the record that the team decides from."
+section = "what-the-first-readout-shows"
+
+[[concepts]]
+id = "primary-metric"
+term = "Primary metric"
+definition = "The primary metric is the one that the decision rests on."
+section = "what-the-first-readout-shows"
+
+[concepts.relations]
+broader = ["metric"]
+
+[[concepts]]
+id = "guardrail-metric"
+term = "Guardrail metric"
+definition = "A guardrail metric is one that must not get worse by more than its margin"
+section = "what-the-first-readout-shows"
+
+[concepts.relations]
+broader = ["metric"]
+
+# Chapter 2, tell-a-difference-from-noise
+
+[[concepts]]
+id = "sampling-distribution"
+term = "Sampling distribution"
+definition = "The sampling distribution is the distribution of an estimate over re-runs of the same test on the same population."
+section = "the-spread-of-an-estimate"
+example = "rerun-the-world"
+
+[concepts.relations]
+prerequisite-of = ["standard-error"]
+
+[[concepts]]
+id = "standard-error"
+term = "Standard error"
+definition = "The standard error is the standard deviation of an estimate's sampling distribution; for a difference of two arm means, the square root of the sum of each arm's variance divided by its number of users."
+section = "standard-error-and-the-welch-test"
+example = "t-test-by-hand"
+
+[concepts.relations]
+close-to = ["search-and-recommendation/standard-error"]
+
+[[concepts]]
+id = "null-hypothesis"
+term = "Null hypothesis"
+definition = "The null hypothesis is the assumption that the change does nothing to the metric."
+section = "what-an-interval-and-a-p-value-say"
+
+[concepts.relations]
+close-to = ["search-and-recommendation/null-hypothesis"]
+prerequisite-of = ["p-value"]
+
+[[concepts]]
+id = "p-value"
+term = "p-value"
+definition = "The p-value is the probability, if the null hypothesis and the test's assumptions hold, of a difference at least as large as the one measured, in either direction."
+section = "what-an-interval-and-a-p-value-say"
+
+[concepts.relations]
+close-to = ["search-and-recommendation/p-value"]
+prerequisite-of = ["significant"]
+
+[[concepts]]
+id = "significance-level"
+term = "Significance level"
+aliases = ["alpha", "α"]
+definition = "The significance level, written α (alpha), is the share of no-change tests we accept calling a difference, and this book sets it at 0.05."
+section = "what-an-interval-and-a-p-value-say"
+
+[concepts.relations]
+prerequisite-of = ["significant"]
+
+[[concepts]]
+id = "significant"
+term = "Significant"
+aliases = ["statistically significant"]
+definition = "A result is significant when its p-value is below α, and we always give its interval beside it."
+section = "what-an-interval-and-a-p-value-say"
+
+[[concepts]]
+id = "confidence-interval"
+term = "95% confidence interval"
+aliases = ["95% interval", "confidence interval"]
+definition = "A 95% confidence interval comes from a procedure that, over re-runs of the test, covers the true effect 95% of the time."
+section = "what-an-interval-and-a-p-value-say"
+
+[concepts.relations]
+close-to = ["search-and-recommendation/confidence-interval"]
+computed-from = ["standard-error"]
+
+[[concepts]]
+id = "type-i-error"
+term = "Type I error"
+definition = "A type I error calls a difference that isn't there"
+section = "what-an-interval-and-a-p-value-say"
+
+[concepts.relations]
+prerequisite-of = ["family-wise-error-rate"]
+contrasts-with = ["type-ii-error"]
+
+[[concepts]]
+id = "type-ii-error"
+term = "Type II error"
+aliases = ["type II error rate"]
+definition = "A type I error calls a difference that isn't there; a type II error misses one that is."
+section = "what-an-interval-and-a-p-value-say"
+
+[[concepts]]
+id = "permutation-test"
+term = "Permutation test"
+definition = "A permutation test gets a p-value from the data alone."
+section = "a-test-without-a-formula"
+example = "permutation-test"
+
+[concepts.relations]
+close-to = ["search-and-recommendation/permutation-test"]
+
+[[concepts]]
+id = "coverage"
+term = "Coverage"
+definition = "Coverage is the share of re-runs whose interval contains the true effect."
+section = "how-often-the-interval-covers-the-truth"
+example = "coverage"
+
+[concepts.relations]
+measured-from = ["confidence-interval"]
+
+# Chapter 3, assign-users-and-check-the-split
+
+[[concepts]]
+id = "salt"
+term = "Salt"
+definition = "A salt is a string hashed with each ID, one per experiment, or one per layer when experiments share a layer"
+section = "hash-users-into-arms"
+example = "hash-buckets"
+
+[[concepts]]
+id = "bucket"
+term = "Bucket"
+definition = "a bucket is the hash reduced to one of 10,000 numbers"
+section = "hash-users-into-arms"
+example = "hash-buckets"
+
+[concepts.relations]
+prerequisite-of = ["layer"]
+computed-from = ["salt"]
+
+[[concepts]]
+id = "exposed"
+term = "Exposed"
+definition = "A user is exposed when the app first logs that they saw their arm."
+section = "who-counts-as-in-the-test"
+
+[[concepts]]
+id = "trigger"
+term = "Trigger"
+definition = "A trigger is a condition that limits analysis to users the change can affect."
+section = "who-counts-as-in-the-test"
+
+[[concepts]]
+id = "layer"
+term = "Layer"
+definition = "A layer is a set of experiments that share one salt and take separate ranges of its buckets, so no user is in two of them."
+section = "who-counts-as-in-the-test"
+
+[[concepts]]
+id = "sample-ratio-mismatch"
+term = "Sample-ratio mismatch"
+aliases = ["SRM"]
+definition = "A sample-ratio mismatch is a split whose counts differ from the planned shares by more than chance allows."
+section = "check-the-split"
+example = "srm-check"
+
+[concepts.relations]
+close-to = ["search-and-recommendation/sample-ratio-mismatch"]
+
+[[concepts]]
+id = "intent-to-treat-estimate"
+term = "Intent-to-treat estimate"
+definition = "The intent-to-treat estimate, which counts all assigned users and gives a crashed user zero orders"
+section = "the-planted-crash"
+example = "crash-bias"
+
+[[concepts]]
+id = "ramp-up"
+term = "Ramp-up"
+definition = "A ramp-up gives the change to a growing share of users in steps, checking each step before the next."
+section = "ramp-up-in-steps"
+example = "ramp-catches-crash"
+
+# Chapter 4, size-a-test-before-it-starts
+
+[[concepts]]
+id = "minimum-detectable-effect"
+term = "Minimum detectable effect"
+aliases = ["MDE"]
+definition = "The minimum detectable effect (MDE) is the smallest true effect that a test is sized to detect at its power and level."
+section = "what-a-test-must-detect"
+
+[[concepts]]
+id = "power"
+term = "Power"
+definition = "Power is the chance that a test detects a true effect of a given size."
+section = "what-a-test-must-detect"
+example = "power-by-simulation"
+
+[concepts.relations]
+same-as = ["search-and-recommendation/power"]
+computed-from = ["type-ii-error"]
+
+[[concepts]]
+id = "sample-size"
+term = "Sample size"
+definition = "The sample size is the number of users per arm that gives the test that power at that MDE."
+section = "what-a-test-must-detect"
+example = "sample-size-by-hand"
+
+[concepts.relations]
+computed-from = ["minimum-detectable-effect", "power", "significance-level"]
+
+[[concepts]]
+id = "type-m-error"
+term = "Type M error"
+aliases = ["exaggeration"]
+definition = "Among significant results, a type M error is an estimate that exaggerates the true effect"
+section = "underpowered-tests-exaggerate"
+example = "underpowered-wins"
+
+[[concepts]]
+id = "type-s-error"
+term = "Type S error"
+definition = "Among significant results, a type M error is an estimate that exaggerates the true effect, and a type S error one with the wrong sign."
+section = "underpowered-tests-exaggerate"
+example = "underpowered-wins"
+
+# Chapter 5, choose-and-compute-the-metrics
+
+[[concepts]]
+id = "metric"
+term = "Metric"
+definition = "A metric is a number that a test computes for each arm, from a definition written down before the test."
+section = "one-primary-metric-decided-first"
+
+[[concepts]]
+id = "margin"
+term = "Margin"
+definition = "A margin is how far a guardrail may move the wrong way before the team treats the change as harm."
+section = "one-primary-metric-decided-first"
+
+[concepts.relations]
+part-of = ["guardrail-metric"]
+
+[[concepts]]
+id = "ratio-metric"
+term = "Ratio metric"
+definition = "A ratio metric gives each user two numbers, the cents they spent and the orders they placed, and the metric is the first total over the second."
+section = "ratio-metrics-and-the-delta-method"
+example = "delta-method"
+
+[concepts.relations]
+close-to = ["data-warehousing/ratio-metric"]
+broader = ["metric"]
+
+[[concepts]]
+id = "a-a-test"
+term = "A/A test"
+aliases = ["A/A split"]
+definition = "An A/A split gives both arms no change, so every difference that it finds is chance, and the number of times it flags one shows how often the test makes a false win."
+section = "the-unit-of-analysis"
+example = "wrong-unit-aa"
+
+[concepts.relations]
+same-as = ["search-and-recommendation/aa-test"]
+
+[[concepts]]
+id = "semantic-layer"
+term = "Semantic layer"
+definition = "A semantic layer writes down the joins, grains and ratios once, so that every query computes a ratio the same way."
+section = "metrics-as-code"
+
+[concepts.relations]
+same-as = ["data-warehousing/semantic-layer"]
+
+# Chapter 6, reduce-variance-with-what-you-knew
+
+[[concepts]]
+id = "covariate"
+term = "Covariate"
+definition = "A covariate is a measurement of each user used in the analysis besides the arm."
+section = "a-covariate-measured-before-the-test"
+
+[[concepts]]
+id = "cuped"
+term = "CUPED"
+definition = "CUPED subtracts θ times each user's centred pre-test value from their outcome, with θ chosen to remove the most variance."
+section = "adjust-with-cuped"
+example = "cuped-by-hand"
+
+[concepts.relations]
+computed-from = ["covariate"]
+
+[[concepts]]
+id = "regression-adjustment"
+term = "Regression adjustment"
+definition = "Regression adjustment is an ordinary least squares fit of the outcome on the arm and on the centred covariate, with standard errors that stay valid when users' outcomes vary by different amounts"
+section = "regression-adjustment"
+example = "cuped-three-ways"
+
+[concepts.relations]
+computed-from = ["covariate"]
+
+[[concepts]]
+id = "post-stratification"
+term = "Post-stratification"
+definition = "Post-stratification splits the test's users by a measure that the change cannot move, here the city, compares treatment and control inside each group, and averages the group differences, weighted by each group's share of the test's users."
+section = "stratify-by-city"
+example = "post-stratify-by-city"
+
+[concepts.relations]
+computed-from = ["covariate"]
+
+# Chapter 7, stop-early-without-fooling-yourself
+
+[[concepts]]
+id = "peeking"
+term = "Peeking"
+definition = "Peeking is the habit of looking at a running test."
+section = "peeking-at-an-a-a-test"
+example = "peeking-aa"
+
+[concepts.relations]
+prerequisite-of = ["group-sequential-test"]
+
+[[concepts]]
+id = "group-sequential-test"
+term = "Group-sequential test"
+definition = "A group-sequential test fixes a few looks and gives each one a boundary: a critical value that the test statistic has to pass for the test to stop there."
+section = "planned-looks-and-alpha-spending"
+example = "group-sequential"
+
+[[concepts]]
+id = "alpha-spending"
+term = "Alpha spending"
+definition = "The part of the level each look uses is its spend, and the rule for spending it across the looks is the alpha spending."
+section = "planned-looks-and-alpha-spending"
+
+[concepts.relations]
+part-of = ["group-sequential-test"]
+
+[[concepts]]
+id = "obrien-fleming-spending"
+term = "O'Brien-Fleming-type spending"
+definition = "An O'Brien-Fleming-type spending keeps the early boundaries very strict and leaves most of the level for the end."
+section = "planned-looks-and-alpha-spending"
+
+[concepts.relations]
+broader = ["alpha-spending"]
+contrasts-with = ["pocock-spending"]
+
+[[concepts]]
+id = "pocock-spending"
+term = "Pocock-type spending"
+definition = "A Pocock-type spending keeps every boundary near the others."
+section = "planned-looks-and-alpha-spending"
+
+[concepts.relations]
+broader = ["alpha-spending"]
+
+[[concepts]]
+id = "posterior"
+term = "Posterior"
+definition = "The posterior is the prior updated by the data."
+section = "reading-the-odds"
+example = "beta-binomial"
+
+[[concepts]]
+id = "winners-curse"
+term = "Winner's curse"
+definition = "Among many tests, the largest raw effects are, on average, too large, because a large raw effect is often one whose noise was also large."
+section = "a-prior-from-many-tests"
+example = "upworthy-prior"
+
+# Chapter 8, test-many-metrics-and-variants
+
+[[concepts]]
+id = "family-wise-error-rate"
+term = "Family-wise error rate"
+definition = "The family-wise error rate is the chance of at least one false win among the tests read."
+section = "twenty-metrics-give-false-wins"
+example = "twenty-metrics"
+
+[concepts.relations]
+prerequisite-of = ["bonferroni"]
+
+[[concepts]]
+id = "bonferroni"
+term = "Bonferroni"
+definition = "Bonferroni keeps the family-wise error rate at 5% by multiplying each p-value by the number of tests"
+section = "correcting-for-many-tests"
+example = "correction-checks"
+
+[concepts.relations]
+same-as = ["search-and-recommendation/bonferroni-correction"]
+computed-from = ["p-value"]
+
+[[concepts]]
+id = "non-inferiority-test"
+term = "Non-inferiority test"
+definition = "A non-inferiority test passes when the interval rules out harm larger than the guardrail's margin."
+section = "guardrails-as-non-inferiority"
+example = "guardrail-non-inferiority"
+
+[concepts.relations]
+computed-from = ["confidence-interval", "margin"]
+
+[[concepts]]
+id = "variant"
+term = "Variant"
+definition = "A variant is any changed arm of a test with more than one."
+section = "three-variants-at-once"
+example = "three-variants"
+
+[concepts.relations]
+broader = ["arm"]
+
+[[concepts]]
+id = "multi-armed-bandit"
+term = "Multi-armed bandit"
+definition = "A multi-armed bandit shifts traffic toward the arm that looks best as data arrives"
+section = "bandits-against-a-fixed-split"
+example = "bandit-vs-fixed"
+
+[[concepts]]
+id = "regret"
+term = "Regret"
+definition = "regret is the outcome lost to worse arms on the way"
+section = "bandits-against-a-fixed-split"
+example = "bandit-vs-fixed"
+
+[[concepts]]
+id = "heterogeneous-treatment-effect"
+term = "Heterogeneous treatment effect"
+definition = "A heterogeneous treatment effect is one that differs between groups of users."
+section = "effects-in-segments"
+example = "segment-search"
+
+# Chapter 9, find-what-time-and-users-do-to-a-test
+
+[[concepts]]
+id = "novelty-effect"
+term = "Novelty effect"
+definition = "A novelty effect starts high and fades as users get used to a change"
+section = "novelty-and-primacy"
+example = "effect-by-exposure-day"
+
+[[concepts]]
+id = "holdout"
+term = "Holdout"
+definition = "A holdout keeps a small share of users off a launched change for months"
+section = "holdouts-and-surrogates"
+
+[concepts.relations]
+contrasts-with = ["surrogate-metric"]
+
+[[concepts]]
+id = "surrogate-metric"
+term = "Surrogate metric"
+definition = "a surrogate metric is a short-term measure chosen because it predicts a long-term one"
+section = "holdouts-and-surrogates"
+
+[concepts.relations]
+broader = ["metric"]
+
+[[concepts]]
+id = "surrogacy"
+term = "Surrogacy"
+definition = "surrogacy: the primary outcome must be independent of the treatment once the surrogates are known"
+section = "holdouts-and-surrogates"
+
+[concepts.relations]
+prerequisite-of = ["surrogate-metric"]
+
+[[concepts]]
+id = "interference"
+term = "Interference"
+context = "causal-inference"
+definition = "Interference is one user's arm changing another user's outcome"
+section = "users-who-share-couriers"
+
+[[concepts]]
+id = "icc"
+term = "ICC"
+aliases = ["intracluster correlation"]
+definition = "The ICC is the share of variance in a user's orders that lies between cities."
+section = "cities-as-clusters"
+example = "cluster-power"
+
+[concepts.relations]
+prerequisite-of = ["cluster-randomisation"]
+
+[[concepts]]
+id = "cluster-randomisation"
+term = "Cluster randomisation"
+definition = "Cluster randomisation assigns whole groups, such as cities"
+section = "cities-as-clusters"
+example = "cluster-power"
+
+[[concepts]]
+id = "global-effect"
+term = "Global effect"
+context = "causal-inference"
+definition = "The global effect is the difference between everyone treated and everyone in control."
+section = "the-user-level-estimate"
+example = "user-level-vs-global"
+
+[[concepts]]
+id = "switchback"
+term = "Switchback"
+definition = "A switchback treats each city on some of its days and not others, so every city has both arms."
+section = "switchbacks"
+example = "switchback"
+
+[[concepts]]
+id = "block"
+term = "Block"
+definition = "A block is one city's day."
+section = "switchbacks"
+
+[concepts.relations]
+part-of = ["switchback"]
+
+[[concepts]]
+id = "sharp-null"
+term = "Sharp null"
+context = "causal-inference"
+definition = "the sharp null, which says that the change has no effect at any time point"
+section = "switchbacks"
+
+[concepts.relations]
+broader = ["experimentation/null-hypothesis"]
+
+[[concepts]]
+id = "carryover"
+term = "Carryover"
+definition = "Carryover is one block's arm still acting in the next"
+section = "carryover-and-wash-out"
+example = "carryover"
+
+[[concepts]]
+id = "wash-out-period"
+term = "Wash-out period"
+definition = "a wash-out period is the start of each block left out of the analysis"
+section = "carryover-and-wash-out"
+example = "carryover"
+
+[concepts.relations]
+part-of = ["block"]
+
+# Chapter 10, test-model-backed-features-and-make-the-call
+
+[[concepts]]
+id = "triggered-analysis"
+term = "Triggered analysis"
+definition = "A triggered analysis keeps only users the change could affect"
+section = "trigger-on-the-stock-out"
+example = "triggered-vs-all"
+
+[concepts.relations]
+computed-from = ["trigger"]
+
+[[concepts]]
+id = "offline-evaluation"
+term = "Offline evaluation"
+context = "model-evaluation"
+definition = "Offline evaluation scores a model on logged cases with known answers, held out from its training, with no users involved."
+section = "offline-accuracy-against-online-effect"
+example = "offline-vs-online"
+
+[concepts.relations]
+contrasts-with = ["online-evaluation"]
+
+[[concepts]]
+id = "online-evaluation"
+term = "Online evaluation"
+context = "model-evaluation"
+definition = "Online evaluation runs the model on users, assigned at random, and reads what they do."
+section = "offline-accuracy-against-online-effect"
+example = "offline-vs-online"
+
+[[concepts]]
+id = "balance"
+term = "Balance"
+definition = "Balance means the two arms are alike on each covariate."
+section = "the-readout"
+
+[concepts.relations]
+measured-from = ["covariate"]
+
+[[concepts]]
+id = "autonomy"
+term = "Autonomy"
+definition = "Autonomy means respecting a person's right to make their own choice."
+section = "experiments-on-people"
+
+[[concepts]]
+id = "chance-to-beat-control"
+term = "Chance to beat control"
+definition = "the chance to beat control, which is the posterior probability that the treatment's share is higher than control's"
+section = "reading-the-odds"
+example = "beta-binomial"
+
+[concepts.relations]
+computed-from = ["posterior"]
+
+[[concepts]]
+id = "expected-loss"
+term = "Expected loss"
+definition = "the expected loss of choosing the treatment, which is the average amount, over the posterior, by which that choice would be wrong"
+section = "reading-the-odds"
+example = "beta-binomial"
+
+[concepts.relations]
+computed-from = ["posterior"]
+
+[[concepts]]
+id = "false-discovery-rate"
+term = "False discovery rate"
+definition = "the false discovery rate, which is the expected share of false wins among the wins"
+section = "correcting-for-many-tests"
+example = "correction-checks"
+
+[concepts.relations]
+contrasts-with = ["family-wise-error-rate"]
+
+[[concepts]]
+id = "always-valid-p-value"
+term = "Always-valid p-value"
+definition = "an always-valid p-value: for any day on which the reader stops, the chance that the p-value has fallen to a level s or lower is at most s"
+section = "always-valid-tests"
+example = "msprt"
+
+[concepts.relations]
+broader = ["p-value"]

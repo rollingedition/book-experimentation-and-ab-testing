@@ -1,0 +1,20 @@
+users per arm: control 20,122, treatment 19,878
+split check (SRM), p: 0.222
+metrics read: 20, planted: 2
+false-win chance for 18 independent null tests at 5% (formula): 60.3%
+notifications_opened_per_user, relative: +5.5% [+3.8%, +7.1%], n 20,122 and 19,878
+true effect (simulator), notifications_opened_per_user: +6.0%
+favourites_added_per_user, relative: +4.8% [+2.9%, +6.7%], n 20,122 and 19,878
+true effect (simulator), favourites_added_per_user: +5.0%
+uncorrected, false wins (any null metric) in 500 tests: 205 of 500 (41.0%, [36.8%, 45.4%])
+uncorrected, true wins notifications_opened_per_user in 500 tests: 500 of 500 (100.0%, [99.2%, 100.0%])
+uncorrected, true wins favourites_added_per_user in 500 tests: 499 of 500 (99.8%, [98.9%, 100.0%])
+Bonferroni, false wins (any null metric) in 500 tests: 22 of 500 (4.4%, [2.9%, 6.6%])
+Bonferroni, true wins notifications_opened_per_user in 500 tests: 500 of 500 (100.0%, [99.2%, 100.0%])
+Bonferroni, true wins favourites_added_per_user in 500 tests: 482 of 500 (96.4%, [94.4%, 97.7%])
+Holm, false wins (any null metric) in 500 tests: 23 of 500 (4.6%, [3.1%, 6.8%])
+Holm, true wins notifications_opened_per_user in 500 tests: 500 of 500 (100.0%, [99.2%, 100.0%])
+Holm, true wins favourites_added_per_user in 500 tests: 482 of 500 (96.4%, [94.4%, 97.7%])
+Benjamini-Hochberg, false wins (any null metric) in 500 tests: 50 of 500 (10.0%, [7.7%, 12.9%])
+Benjamini-Hochberg, true wins notifications_opened_per_user in 500 tests: 500 of 500 (100.0%, [99.2%, 100.0%])
+Benjamini-Hochberg, true wins favourites_added_per_user in 500 tests: 490 of 500 (98.0%, [96.4%, 98.9%])

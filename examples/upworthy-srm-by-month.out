@@ -1,0 +1,17 @@
+tests: 4,873
+flagged at p < 0.001: 753 of 4,873 tested (15.5%)
+expected by chance at p < 0.001: 4.9
+flagged, first seen 2013-06 to 2014-01: 740
+flagged test with the smallest p: 5348bd88fe9c5a1bf500001b
+5348bd88fe9c5a1bf500001b, arm 0: 1,917 impressions
+5348bd88fe9c5a1bf500001b, arm 1: 2,108 impressions
+5348bd88fe9c5a1bf500001b, arm 2: 25,314 impressions
+5348bd88fe9c5a1bf500001b, arm 3: 1,902 impressions
+5348bd88fe9c5a1bf500001b, arm 4: 2,026 impressions
+5348bd88fe9c5a1bf500001b, arm 5: 1,966 impressions
+5348bd88fe9c5a1bf500001b, arm 6: 2,022 impressions
+5348bd88fe9c5a1bf500001b, arm 7: 2,006 impressions
+5348bd88fe9c5a1bf500001b, arm 8: 1,992 impressions
+most flags, 2013-12: 127 of 147 tested
+most flags, 2013-11: 120 of 142 tested
+figure: figures/flagged-tests-by-month.svg

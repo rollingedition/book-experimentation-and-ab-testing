@@ -1,0 +1,7 @@
+re-runs: 1,000
+n per arm: 20,000
+mean of the estimates: +0.030 orders per user
+spread of the estimates (SD): 0.012 orders per user
+standard error, normal approximation (mean over re-runs): 0.012 orders per user
+true effect (simulator): +0.030 orders per user
+figure: figures/sampling-distribution.svg

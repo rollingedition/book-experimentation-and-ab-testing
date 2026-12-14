@@ -1,0 +1,4 @@
+split check (SRM), p: 0.025
+true effect (simulator), long run: +4.0%
+two weeks from exposure: +3.4% (95% interval [-0.5%, +7.3%]), n = 19,776 and 20,224; true effect (simulator), this window: +5.2%
+8 weeks (all 56 test days): +3.1% (95% interval [-0.0%, +6.3%]), n = 19,776 and 20,224; true effect (simulator), this window: +4.2%

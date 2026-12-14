@@ -1,0 +1,10 @@
+control mean: 0.592
+control 95% interval: [0.576, 0.608]
+control n: 19,912
+treatment mean: 0.625
+treatment 95% interval: [0.609, 0.642]
+treatment n: 20,088
+difference: +0.033 orders per user
+difference 95% interval: [0.010, 0.056]
+interval includes zero: no
+figure: figures/orders-per-user-by-arm.svg

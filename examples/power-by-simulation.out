@@ -1,0 +1,13 @@
+control orders per user, 14 days, SD: 1.151
+true effect (simulator): +0.030 orders per user
+true effect (simulator), relative: +5.0%
+planned size, free-delivery-threshold, users per arm: 25,000
+significant at 20,000 per arm, share of 1,000 simulated tests: 72.7% [69.9%, 75.4%], n 1,000 tests
+formula power at 20,000 per arm: 0.73
+significant at 25,000 per arm, share of 1,000 simulated tests: 79.8% [77.2%, 82.2%], n 1,000 tests
+formula power at 25,000 per arm: 0.82
+significant at 40,000 per arm, share of 1,000 simulated tests: 93.8% [92.1%, 95.1%], n 1,000 tests
+formula power at 40,000 per arm: 0.95
+formula power at 5,000 per arm: 0.25
+formula power at 50,000 per arm: 0.98
+figure: figures/power-against-users.svg

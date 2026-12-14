@@ -1,0 +1,33 @@
+schema = 1
+name = "free-delivery-threshold"
+title = "Free delivery from 2,500 cents instead of 3,500"
+hypothesis = "Lowering the free-delivery threshold from 3,500 to 2,500 cents raises orders per user over two weeks, at the cost of smaller baskets."
+owner = "product team"
+unit = "user"
+analysis_unit = "user"
+hash_salt = "free-delivery-threshold"
+arms = ["control", "treatment"]
+shares = [0.5, 0.5]
+population = "users with a session in the 28-day history"
+population_size = 50000  # chapter 4 formula: 49,968 users for 5% at 80% power; rounded up to the next 1,000
+start_day = 0
+duration_days = 14
+whole_weeks = true
+trigger = "none"
+exposure_event = "home_screen_shown"
+primary_metric = "orders_per_user"
+guardrail_metrics = ["delivery_minutes_per_order", "cancellation_rate", "revenue_cents_per_user"]
+other_metrics = ["users_ordering", "sessions_per_user", "orders_per_session", "basket_cents_per_order"]
+covariates = ["orders_pre_28d", "sessions_pre_28d", "city", "platform"]
+alpha = 0.05
+sizing = "chapter 4 formula, 28-day history SD"
+power = 0.8
+minimum_detectable_effect_relative = 0.050  # stats.mde_means at 50,000 gives 0.04998, which is 5.0% to one decimal
+looks = 1
+stopping_rule = "read once, after day 13; no early reads"
+decision_rule = "ship if the primary's interval is above zero and each guardrail is within its margin; iterate if the primary is positive but the interval includes zero; stop otherwise"
+
+[guardrail_margins]                      # fixed before data; non-inferiority margins (chapter 8)
+delivery_minutes_per_order = 1.0
+cancellation_rate = 0.005
+revenue_cents_per_user_relative = -0.02

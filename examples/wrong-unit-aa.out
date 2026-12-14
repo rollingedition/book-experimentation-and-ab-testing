@@ -1,0 +1,5 @@
+users per split: 40,000, sessions per user: 21.6
+true effect (simulator), orders per session: +0.0000
+analysed per user: 46 false wins per 1,000 splits, 95% Wilson interval [40, 53] per 1,000, n = 4,000 splits
+analysed per session: 219 false wins per 1,000 splits, 95% Wilson interval [207, 232] per 1,000, n = 4,000 splits
+variance ratio, per-user (delta method) over per-session: 2.4855, mean over n = 4,000 splits, 95% interval [2.4854, 2.4855]

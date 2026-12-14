@@ -1,0 +1,4 @@
+blocks per arm by schedule: treated 21, control 21 (city by day, 42 blocks)
+switchback estimate (city and day fixed effects), orders per user: +3.3% (95% interval [+1.1%, +5.5%]), n = 21 treated and 21 control blocks
+randomisation p (2,000 re-drawn schedules): 0.005
+true effect (simulator), global: +4.0%

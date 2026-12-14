@@ -1,0 +1,13 @@
+iOS 5.9, control: assigned 7,785, exposed 7,752, missing 33
+iOS 5.9, treatment: assigned 7,824, exposed 7,787, missing 37
+iOS 6.0, control: assigned 18,111, exposed 18,032, missing 79
+iOS 6.0, treatment: assigned 18,463, exposed 18,364, missing 99
+Android 4.12, control: assigned 1,902, exposed 1,891, missing 11
+Android 4.12, treatment: assigned 1,940, exposed 0, missing 1,940
+Android 4.13, control: assigned 5,636, exposed 5,610, missing 26
+Android 4.13, treatment: assigned 5,711, exposed 5,690, missing 21
+Android 4.14, control: assigned 11,404, exposed 11,355, missing 49
+Android 4.14, treatment: assigned 11,147, exposed 11,096, missing 51
+web, control: assigned 5,071, exposed 5,042, missing 29
+web, treatment: assigned 5,006, exposed 4,979, missing 27
+cell with the deficit: Android 4.12, treatment, exposed 0.0% of assigned

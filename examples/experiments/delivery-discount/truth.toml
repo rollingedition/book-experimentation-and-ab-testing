@@ -1,0 +1,8 @@
+schema = 1
+experiment = "delivery-discount"
+loads_from = "scenario"
+# Only the planted relative effect is stored here; the expected means come from world.expected_means.
+
+[truth.orders_per_user]
+relative_direct_treated = 0.08
+global_effect = "from the loads of the three worlds"

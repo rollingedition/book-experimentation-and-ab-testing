@@ -1,0 +1,30 @@
+schema = 1
+name = "aa-split"
+title = "An A/A split with no change"
+hypothesis = "With no change, the two arms' orders per user should not differ; a difference found here is noise."
+owner = "product team"
+unit = "user"
+analysis_unit = "user"
+hash_salt = "aa-split"
+arms = ["control", "treatment"]
+shares = [0.5, 0.5]
+population = "users with a session in the 28-day history"
+population_size = 40000
+start_day = 0
+duration_days = 14
+whole_weeks = true
+trigger = "none"
+exposure_event = "home_screen_shown"
+primary_metric = "orders_per_user"
+guardrail_metrics = ["delivery_minutes_per_order", "cancellation_rate"]
+other_metrics = ["users_ordering", "sessions_per_user", "basket_cents_per_order"]
+covariates = ["orders_pre_28d", "sessions_pre_28d", "city", "platform"]
+alpha = 0.05
+sizing = "none"  # not sized: 40,000 users by hand; chapter 4 says what they detect (plan 11, decision 5)
+looks = 1
+stopping_rule = "read once, after day 13; no early reads"
+decision_rule = "none: a check of the pipeline; any significant difference is a false win and is recorded as one"
+
+[guardrail_margins]                      # fixed before data; non-inferiority margins (chapter 8)
+delivery_minutes_per_order = 1.0
+cancellation_rate = 0.005

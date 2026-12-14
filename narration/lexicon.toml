@@ -1,0 +1,17 @@
+# The book's own readings that every chapter shares (audio spec, "The lexicon and the check").
+# Only the drafter changes this file; a reading one chapter alone needs goes in that chapter's own file.
+
+[terms]
+"A/B" = "A B"
+"A/A" = "A A"
+"A/B/n" = "A B n"
+"SRM" = "S R M"
+"mSPRT" = "M S P R T"
+"p-value" = "p value"
+
+[words]
+"CUPED" = "koo-ped"
+"Re-running" = "Rerunning"
+"re-running" = "rerunning"
+"aa" = "A A"
+"srm" = "S R M"

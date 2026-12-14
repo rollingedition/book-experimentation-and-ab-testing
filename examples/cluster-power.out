@@ -1,0 +1,8 @@
+orders per user over 14 days: mean 0.594, sd 1.151, n = 40,000
+city ICC: 0.00093 (95% interval [0.00020, 0.03811]), users per city: 13,333
+design effect: 13.4 (from 3.6 to 509.1 over the ICC's interval)
+user-randomised: 23,537 users per arm, 47,074 in all, 2.4 weeks at 20,000 new users a week
+city-randomised: 314,694 users per arm, so 23.6 cities per arm at 13,333 users per city
+cities per arm with unlimited users per city: 21.8
+city-randomised, 3 cities, 2 weeks: power 137 of 2,000 (6.8%, [5.8%, 8.0%]) of simulated tests at a 5% effect
+city-randomised, 3 cities, 8 weeks: power 134 of 2,000 (6.7%, [5.7%, 7.9%]) of simulated tests at a 5% effect

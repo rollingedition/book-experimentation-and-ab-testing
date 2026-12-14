@@ -1,0 +1,27 @@
+# Chapter test-one-change-on-the-app's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.assign-by-hash]
+say = "The code splits the test's 40,000 users into two arms by hashing each user's ID with the experiment's name. It runs the split twice and prints each arm's count and share, the first user's bucket, and the number of users whose arm changed between the runs, which is {{out:assign-by-hash:users whose arm changed on a second run}}."
+
+[examples.simulate-two-weeks]
+say = "The code runs the simulated reorder-button test and counts, for each arm, its users, sessions and orders over the fourteen test days, and its sessions per user, {{out:simulate-two-weeks:control sessions per user}} in control against {{out:simulate-two-weeks:treatment sessions per user}} in treatment, so the arms can be compared when their sizes differ. The history days before the test are left out of the counts."
+
+[examples.compare-orders]
+say = "The code computes orders per user for each arm over the test, then the difference between the arms with its 95% interval and p-value. It checks the p-value against SciPy's Welch test and prints last the effect the simulator was built with, on its own line, for reading and not for the analysis."
+
+[examples.aa-split]
+say = "The code runs the same steps as the comparison on the aa-split experiment, where both arms get the same app. It prints the difference, its interval and p-value, and the simulator's true effect, which is zero."
+
+[examples.first-readout]
+say = "The code reads the reorder-button test once, after two weeks. It prints each arm's mean orders per user with its 95% interval, the difference with its interval, and whether that interval includes zero. It then draws the figure of the two arms' means and intervals."
+
+[[blocks]]
+section = "give-each-user-one-arm"
+starts = "name = \"reorder-button\""
+say = "The plan file lines the chapter uses: the experiment's name, what is measured, the salt the assignment hashes, the two arms and their shares, the population of 40,000 users, a note that the test is not sized, the fourteen-day length, the primary metric and its guardrails, and the decision rule."
+
+[terms]
+"ttest_ind" = "t test, independent samples"

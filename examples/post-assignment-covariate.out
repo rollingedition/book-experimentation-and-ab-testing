@@ -1,0 +1,6 @@
+first-three-days orders, treatment minus control: +0.003 orders per user, interval [-0.004, 0.010], n = 50,000
+unadjusted, diff: +0.008 orders per user, interval [-0.013, 0.028], n = 50,000
+adjusted for pre-test orders, diff: +0.020 orders per user, interval [0.004, 0.036], n = 50,000
+adjusted for pre-test and first-three-days orders, diff: +0.013 orders per user, interval [-0.001, 0.026], n = 50,000
+shift from adding the first-three-days covariate: -0.008 orders per user
+true effect (simulator): +0.024 orders per user

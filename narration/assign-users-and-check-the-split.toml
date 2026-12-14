@@ -1,0 +1,34 @@
+# Chapter assign-users-and-check-the-split's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[terms]
+"49.9% (19,963 of 40,000)" = "nineteen thousand nine hundred and sixty-three of forty thousand, which is forty-nine point nine percent,"
+"50.2% (10,087 of 20,080)" = "ten thousand and eighty-seven of twenty thousand and eighty, which is fifty point two percent,"
+"(15.5%)" = ", fifteen point five percent,"
+"SHA" = "S H A"
+"HMAC" = "H M A C"
+"arXiv" = "archive"
+"5348bd88fe9c5a1bf500001b" = "five three four eight, b, d, eight eight, f, e, nine, c, five, a, one, b, f, five, zero, zero, zero, zero, one, b"
+
+[examples.hash-buckets]
+say = "The code assigns the reorder button's {{out:hash-buckets:users}} users to two arms with the planned salt and with two other salts. It prints each arm's count and share for each salt, then the share of users whose arm changes when the salt changes, which is {{out:hash-buckets:users whose arm changes when the salt changes}}. It then gives one layer's two experiments separate ranges of the layer's buckets, which puts {{out:hash-buckets:checkout layer, users in both}} users in both, and it checks that two layers with their own salts overlap at chance, with {{out:hash-buckets:checkout treatment users also in ranking treatment}} of one layer's treatment users in the other's treatment."
+
+[examples.srm-check]
+say = "The code runs a chi-square test on each arm's count against its planned share. It does this by hand for the button's assigned split, checks the result against SciPy's chisquare, and then runs the same test on the exposed users of two other experiments. It prints each statistic and its p-value, and the p-value is written as a number or as less than 0.001."
+
+[examples.find-the-crash]
+say = "The code counts the assigned and exposed users of the new checkout in each platform, app version and arm, and prints the missing ones for each cell. The cell with the largest gap is the treatment arm on Android version 4.12, which has {{out:find-the-crash:Android 4.12, treatment}}."
+
+[examples.crash-bias]
+say = "The code prints three estimates of the new checkout's effect on orders per user, each with its interval and group sizes: one on exposed users, one on all assigned users, and one on users who did not crash. It then prints the simulator's true effect for the all-assigned case and for the non-crash case, on their own lines, and the expected value of the exposed-only contrast, which is {{out:crash-bias:expected value (simulator), exposed-only contrast}}. These lines are for checking the estimates and not for the analysis."
+
+[examples.both-arms-per-user]
+say = "The code gives each session its own ID and assigns the session to an arm by hashing that ID. It then counts the users whose sessions fall in both arms, and the share of users with two or more sessions who see both arms."
+
+[examples.ramp-catches-crash]
+say = "The code ramps the new checkout to 1%, 5% and 50% of users, using nested thresholds on the same buckets, each taking the buckets at or above its cut, so the 50% step is the test's treatment arm. For each step it counts the treated users, the treated users with no exposure, the crashing users among them and the untreated users who are exposed, then runs the exposed split's chi-square test and prints whether the rule fires. It also prints, for the treated users, the platform and app version cell with the lowest exposure and its count of exposed users out of the cell's total."
+
+[examples.upworthy-srm-by-month]
+say = "The code counts the Upworthy archive's tests by the month each was first seen, and flags the tests whose impressions split unevenly across their arms at p below 0.001. It prints the total of tests and of flagged tests, and the flags in the window from June 2013 to January 2014, which is {{out:upworthy-srm-by-month:flagged, first seen 2013-06 to 2014-01}}. It draws a bar chart of the share of tests flagged in each month, with the window's eight months in accent, and prints the impressions in each arm of one flagged test, by its ID."

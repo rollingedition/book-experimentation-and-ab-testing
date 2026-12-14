@@ -1,0 +1,14 @@
+series (experiment, variant, metric): 396
+treatments (experiment and variant): 99
+series with a missing variance at some time point: 34 (12 treatments)
+series skipped, no control variance at the final time point: 15 (5 treatments)
+series where the treatment count falls at a time point: 8
+series used: 381
+metric 1, median per-user variance over 99 series: 0.158
+metric 1, median users per arm for a 1% lift at 80% power: 639,062
+metric 2, median per-user variance over 94 series: 0.768
+metric 2, median users per arm for a 1% lift at 80% power: 1,191,407
+metric 3, median per-user variance over 94 series: 11.289
+metric 3, median users per arm for a 1% lift at 80% power: 1,635,170
+metric 4, median per-user variance over 94 series: 7,032.012
+metric 4, median users per arm for a 1% lift at 80% power: 1,847,159

@@ -1,0 +1,19 @@
+schema = 1
+experiment = "substitution-model"
+loads_from = "baseline"
+# absolute and baseline are model expectations (ratio of expectations over the analysed users), rounded to 3 decimals,
+# computed by the simulator (plan 3.4). The planted value is named apart from them.
+
+[planted]
+triggered_relative = 0.15                # world.py: triggered users' expected orders x 1.15; not a measured truth
+
+[truth.orders_per_user_triggered]
+share_of_users = 0.056                   # triggered: at least one stock-out in the test (control draws)
+relative = 0.150
+absolute = 0.259
+baseline = 1.730
+
+[truth.orders_per_user_all_users]        # diluted: every assigned user, triggered or not
+relative = 0.024
+absolute = 0.015
+baseline = 0.596

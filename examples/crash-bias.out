@@ -1,0 +1,6 @@
+naive estimate, exposed users: +0.8%, 95% interval [-1.6%, +3.3%], n = 49,682 control, 47,916 treatment
+intent-to-treat estimate, assigned users: -3.1%, 95% interval [-5.5%, -0.7%], n = 49,909 control, 50,091 treatment
+non-crash estimate, users who did not crash: +0.8%, 95% interval [-1.7%, +3.2%], n = 48,007 control, 48,151 treatment
+true effect (simulator), intent-to-treat: -1.7%
+true effect (simulator), non-crash users: +2.0%
+expected value (simulator), exposed-only contrast: +2.3%

@@ -1,0 +1,8 @@
+history fit, share of the window-B orders explained (in sample): 50.0%
+correlation of the CUPAC covariate with pre-test orders: 0.999
+CUPED, share of variance removed: 39.4%
+CUPED, users saved for the same precision: 19,703 of 50,000
+CUPAC, share of variance removed: 39.4%
+CUPAC, users saved for the same precision: 19,711 of 50,000
+CUPAC-adjusted difference: +0.021 orders per user, interval [0.005, 0.037], n = 50,000
+true effect (simulator): +0.024 orders per user

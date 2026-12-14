@@ -1,0 +1,7 @@
+users per arm: control 19,962, treatment 20,038
+split check (SRM), p: 0.704
+segments searched: 15; named before the data: new users
+true effect (simulator): none in any segment (A/A run)
+named segment significant at 5%, 500 splits: 27 of 500 (5.4%, [3.7%, 7.7%])
+any of 15 segments significant, uncorrected, 500 splits: 221 of 500 (44.2%, [39.9%, 48.6%])
+any of 15 segments significant, Holm, 500 splits: 15 of 500 (3.0%, [1.8%, 4.9%])

@@ -1,0 +1,8 @@
+split check (SRM), p: 0.865
+user-level estimate, orders per user: +7.3% (95% interval [+3.4%, +11.2%]), n = 20,017 and 19,983
+true effect (simulator), user-level: +8.0%
+true effect (simulator), global: +4.0%
+user-level truth minus global truth: +4.0 percentage points
+true delivery minutes per order at hour 12 (simulator): all control 28.2 min, all treated 29.8 min, all treated minus all control +1.7 min
+within-test gap at hour 12, treatment minus control: 0.0 min (95% interval [-0.2, +0.2]), n = 931 and 1,026 user-days
+figure: figures/delivery-time-by-hour.svg

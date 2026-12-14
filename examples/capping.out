@@ -1,0 +1,14 @@
+cap: 9,787 cents per user-day (99th percentile of history user-days with an order)
+office accounts: 149 users, n = 50,000 users in the population
+user-days above the cap in the test: 265, of which office accounts: 102
+uncapped control revenue per user: 1,711 cents, n = 24,856
+uncapped treatment revenue per user: 1,657 cents, n = 25,144
+uncapped difference: -54 cents per user, 95% interval [-138, 31], n = 24,856 and 25,144 users
+uncapped true effect on these users (simulator): -22 cents per user
+uncapped interval width: 169 cents per user
+capped control revenue per user: 1,644 cents, n = 24,856
+capped treatment revenue per user: 1,589 cents, n = 25,144
+capped difference: -56 cents per user, 95% interval [-115, 4], n = 24,856 and 25,144 users
+capped true effect on these users (simulator): -18 cents per user
+capped interval width: 119 cents per user
+width of the capped interval as a share of the uncapped one: 0.705

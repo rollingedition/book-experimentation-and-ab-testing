@@ -1,0 +1,39 @@
+# Chapter tell-a-difference-from-noise's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.rerun-the-world]
+say = "The code re-runs the reorder-button test {{out:rerun-the-world:re-runs}} times, dealing the same users into two random arms each time, and measures the difference each time. It prints the mean and the spread of the estimates, the average standard error from the normal approximation, and the simulator's true effect, and it draws the estimates as a histogram with the true effect marked by a dashed line."
+
+[examples.t-test-by-hand]
+say = "The code computes Welch's test for the reorder-button difference step by step: each arm's mean and variance, the standard error, the degrees of freedom, the t statistic, the interval and the p-value. It then prints scipy's Welch t statistic and p-value beside them, and the normal approximation's p-value, as checks."
+
+[examples.permutation-test]
+say = "The code computes a p-value by shuffling the arm labels {{out:permutation-test:relabellings}} times and counting the shuffled gaps at least as large as the real one, in either direction. It prints that p-value, scipy's permutation p-value from its own shuffles, and the Welch p-value beside them, which should agree within Monte Carlo error."
+
+[examples.aa-many]
+say = "The code runs {{out:aa-many:A/A tests}} A/A tests on the same users, each one dealing them at random into two arms, and counts the tests whose p-value with the normal approximation falls below 0.05. It prints that count, its share, and an interval for the share."
+
+[examples.coverage]
+say = "The code re-runs the reorder-button test {{out:coverage:intervals}} times and builds Welch's 95% interval each time. It counts how many of those intervals contain the simulator's true effect, prints the count and its share, and gives an interval for that share."
+
+[examples.two-libraries-agree]
+say = "The code analyses one reorder-button run twice, once with tea-tasting's mean metric and once with the book's Welch function. It prints the difference, the interval ends and the p-value from each, so the two sets of numbers can be read side by side."
+
+[[tables]]
+section = "what-an-interval-and-a-p-value-say"
+starts = "| Quantity |"
+say = "The table has three columns, one for each quantity: the p-value, the 95% interval and a significant result. For each it says what the quantity tells the reader, and what it does not tell them. The p-value tells how often a gap at least this large, in either direction, would appear if nothing changed, but not the chance that the change works. The interval gives a range of effects from one run, made by a procedure whose intervals cover the true effect in 95% of re-runs, but not the chance that this one interval holds the true effect. A significant result tells that the p-value is below alpha, but not that the effect is large."
+
+[terms]
+"α (alpha)" = "alpha"
+"α" = "alpha"
+"sqrt(s_c² / n_c + s_t² / n_t)" = "the square root of the control variance over its user count, plus the treatment variance over its user count"
+"β" = "beta"
+"A/A" = "A A"
+"NIST" = "N I S T"
+"confidence_interval" = "confidence interval"
+
+[words]
+"II" = "two"

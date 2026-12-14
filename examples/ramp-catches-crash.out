@@ -1,0 +1,24 @@
+1% step, treated users: 976
+1% step, treated users missing exposure: 35
+1% step, crashing users among them: 33
+1% step, untreated users exposed: 98,551
+1% step, exposed split chi-square: 2.95
+1% step, exposed split p-value: 0.086
+1% step, rule fires: no
+1% step, treated cell with the lowest exposure: Android 4.12, 0 of 33 exposed
+5% step, treated users: 4,947
+5% step, treated users missing exposure: 191
+5% step, crashing users among them: 168
+5% step, untreated users exposed: 94,602
+5% step, exposed split chi-square: 9.51
+5% step, exposed split p-value: 0.002
+5% step, rule fires: no
+5% step, treated cell with the lowest exposure: Android 4.12, 0 of 168 exposed
+50% step, treated users: 50,091
+50% step, treated users missing exposure: 2,175
+50% step, crashing users among them: 1,940
+50% step, untreated users exposed: 49,682
+50% step, exposed split chi-square: 31.96
+50% step, exposed split p-value: < 0.001
+50% step, rule fires: yes
+50% step, treated cell with the lowest exposure: Android 4.12, 0 of 1,940 exposed

@@ -1,0 +1,10 @@
+reorder-button assigned: control 19,912, treatment 20,088
+reorder-button expected per arm: 20,000.0
+reorder-button chi-square: 0.77
+reorder-button p-value: 0.379
+aa-split exposed: control 19,878, treatment 19,946
+aa-split exposed chi-square: 0.12
+aa-split exposed p-value: 0.733
+new-checkout exposed: control 49,682, treatment 47,916
+new-checkout exposed chi-square: 31.96
+new-checkout exposed p-value: < 0.001

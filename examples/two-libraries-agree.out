@@ -1,0 +1,7 @@
+tea-tasting effect: +0.033 orders per user
+tea-tasting 95% interval: [0.010, 0.056]
+tea-tasting p-value: 0.005
+book's Welch effect: +0.033 orders per user
+book's Welch 95% interval: [0.010, 0.056]
+book's Welch p-value: 0.005
+n: 19,912 control, 20,088 treatment

@@ -1,0 +1,7 @@
+true effect (simulator), relative: +0.0%
+variance of a user's 14-day orders: 1.327
+sum of the 14 daily variances: 0.641
+false wins at the end, day 14: 93 of 2,000 (4.7%, [3.8%, 5.7%])
+false wins at any of 14 daily looks: 382 of 2,000 (19.1%, [17.4%, 20.9%])
+full-user check, false wins at the end, day 14: 8 of 200 (4.0%, [2.0%, 7.7%])
+full-user check, false wins at any daily look: 43 of 200 (21.5%, [16.4%, 27.7%])

@@ -1,0 +1,30 @@
+schema = 1
+name = "twenty-metric-readout"
+title = "Twenty metrics on one test"
+hypothesis = "Reading twenty metrics on one two-week test, two of which have planted effects, shows what uncorrected reading does."
+owner = "product team"
+unit = "user"
+analysis_unit = "user"
+hash_salt = "twenty-metric-readout"
+arms = ["control", "treatment"]
+shares = [0.5, 0.5]
+population = "users with a session in the 28-day history"
+population_size = 40000
+start_day = 0
+duration_days = 14
+whole_weeks = true
+trigger = "none"
+exposure_event = "home_screen_shown"
+primary_metric = "orders_per_user"  # a null metric in this test; the decision rule is chapter 8's, not this one's
+guardrail_metrics = ["delivery_minutes_per_order", "cancellation_rate"]
+other_metrics = ["notifications_opened_per_user", "favourites_added_per_user", "users_ordering", "sessions_per_user", "orders_per_session", "basket_cents_per_order", "revenue_cents_per_user", "orders_placed_per_user", "app_opens_per_user", "search_sessions_per_user", "checkout_starts_per_user", "checkout_completion_rate", "office_orders_share", "large_orders_share", "coupon_redemptions_per_user", "promo_views_per_user", "support_contacts_per_user"]
+covariates = ["orders_pre_28d", "sessions_pre_28d", "city", "platform"]
+alpha = 0.05
+sizing = "none"  # not sized: 40,000 users by hand; chapter 4 says what they detect (plan 11, decision 5)
+looks = 1
+stopping_rule = "read once, after day 13; no early reads"
+decision_rule = "ship if the primary's interval is above zero and each guardrail is within its margin; iterate if the primary is positive but the interval includes zero; stop otherwise"
+
+[guardrail_margins]                      # fixed before data; non-inferiority margins (chapter 8)
+delivery_minutes_per_order = 1.0
+cancellation_rate = 0.005

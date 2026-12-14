@@ -1,0 +1,15 @@
+users per arm: control 19,929, treatment 20,071
+split check (SRM), p: 0.478
+users per arm, triggered users: control 1,102, treatment 1,147
+split check (SRM), p, triggered users: 0.343
+triggered users: 2,249 of 40,000 (5.6%, [5.4%, 5.9%])
+triggered users, orders per user: +0.028 [-0.140, +0.195], n 1,102 and 1,147
+triggered users, relative: +1.0% (95% interval [-5.1%, +7.1%]), n = 1,102 and 1,147
+all assigned users, diluted, orders per user: +0.014 [-0.008, +0.037], n 19,929 and 20,071
+all assigned users, diluted, relative: +2.4% (95% interval [-1.4%, +6.3%]), n = 19,929 and 20,071
+triggered estimate over 200 re-assignments: mean +0.256 orders per user (95% interval [+0.244, +0.268] for the mean), SD 0.084, n = 200
+this run's triggered estimate, in SDs from that mean: -2.7
+true effect (simulator), triggered users: +0.259 orders per user, +9.9% of the triggered control mean (2.620)
+true effect (simulator), all assigned users: +0.015 orders per user, +2.4% of the expected control mean (0.596)
+rescale of the absolute effect, triggered share times triggered truth: +0.015 orders per user
+naive rescale of the relative effect, triggered share times triggered relative truth (not an estimate): +0.6%

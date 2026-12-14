@@ -1,0 +1,30 @@
+schema = 1
+name = "session-split"
+title = "Session-level split, analysed wrongly"
+hypothesis = "Assigning each session by its own ID splits users' sessions across arms; analysed per session, the split can show a difference with no change."
+owner = "product team"
+unit = "session"
+analysis_unit = "session"  # the wrong analysis, shown in chapters 3 and 5; the right analysis unit is user
+hash_salt = "session-split"
+arms = ["control", "treatment"]
+shares = [0.5, 0.5]
+population = "users with a session in the 28-day history; sessions assigned by session ID"
+population_size = 40000
+start_day = 0
+duration_days = 14
+whole_weeks = true
+trigger = "none"
+exposure_event = "home_screen_shown"
+primary_metric = "orders_per_user"
+guardrail_metrics = ["delivery_minutes_per_order", "cancellation_rate"]
+other_metrics = ["users_ordering", "sessions_per_user", "basket_cents_per_order"]
+covariates = ["orders_pre_28d", "sessions_pre_28d", "city", "platform"]
+alpha = 0.05
+sizing = "none"  # not sized: 40,000 users by hand; chapter 4 says what they detect (plan 11, decision 5)
+looks = 1
+stopping_rule = "read once, after day 13; no early reads"
+decision_rule = "ship if the primary's interval is above zero and each guardrail is within its margin; iterate if the primary is positive but the interval includes zero; stop otherwise"
+
+[guardrail_margins]                      # fixed before data; non-inferiority margins (chapter 8)
+delivery_minutes_per_order = 1.0
+cancellation_rate = 0.005

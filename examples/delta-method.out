@@ -1,0 +1,13 @@
+split check (SRM), p: 0.198, n = 50,000 users
+control basket cents per order (ratio): 2,832 cents, n = 24,856 users
+treatment basket cents per order (ratio): 2,708 cents, n = 25,144 users
+difference, delta method: -123 cents per order
+difference, delta-method 95% interval: [-226, -20] cents per order, n = 24,856 and 25,144 users
+difference, bootstrap 95% interval: [-225, -15] cents per order, 2,000 resamples
+true effect (simulator): -141 cents per order
+control ratio, hand bootstrap 95% interval: [2660, 2881] cents, n = 5,000 users
+control ratio, scipy percentile 95% interval: [2662, 2874] cents, n = 5,000 users
+control largest end gap as a share of the width: 0.031
+treatment ratio, hand bootstrap 95% interval: [2559, 2710] cents, n = 5,000 users
+treatment ratio, scipy percentile 95% interval: [2555, 2704] cents, n = 5,000 users
+treatment largest end gap as a share of the width: 0.041

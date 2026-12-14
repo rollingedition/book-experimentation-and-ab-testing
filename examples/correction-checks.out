@@ -1,0 +1,9 @@
+users per arm: control 20,122, treatment 19,878
+split check (SRM), p: 0.222
+metrics: 20, smallest p-value on: notifications_opened_per_user
+checks: by hand = lib = scipy/statsmodels for Bonferroni, Holm and Benjamini-Hochberg
+significant at 5%, uncorrected: 2 of 20
+significant at 5%, Bonferroni: 2 of 20
+significant at 5%, Holm: 2 of 20
+significant at 5%, BH: 2 of 20
+figure: figures/p-values-against-thresholds.svg

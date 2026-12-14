@@ -1,0 +1,18 @@
+control sessions_per_user (mean): 21.759
+control n: 19,912 users
+treatment sessions_per_user (mean): 21.562
+treatment n: 20,088 users
+difference sessions_per_user (mean): -0.197, 95% interval [-0.503, +0.109], n = 19,912 and 20,088 users
+true effect (simulator), sessions_per_user: +0.030
+control basket_cents_per_order (ratio): 2,824 cents
+control n: 19,912 users
+treatment basket_cents_per_order (ratio): 2,824 cents
+treatment n: 20,088 users
+difference basket_cents_per_order (ratio): 0 cents, 95% interval [-95 cents, +95 cents], n = 19,912 and 20,088 users
+true effect (simulator), basket_cents_per_order: 0 cents
+control users_ordering (rate): 0.319
+control n: 19,912 users
+treatment users_ordering (rate): 0.333
+treatment n: 20,088 users
+difference users_ordering (rate): +0.013, 95% interval [+0.004, +0.023], n = 19,912 and 20,088 users
+true effect (simulator), users_ordering: +0.009

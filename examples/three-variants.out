@@ -1,0 +1,8 @@
+users per arm: control 31,017, banner_a 30,993, banner_b 30,990
+split check (SRM), p: 0.993
+banner_a minus control, orders per user: +0.027 [+0.006, +0.048] (97.5% Bonferroni interval), n 31,017 and 30,993
+banner_a, Holm-adjusted p: 0.007
+true effect (simulator), banner_a minus control: +0.036 orders per user
+banner_b minus control, orders per user: +0.006 [-0.014, +0.027] (97.5% Bonferroni interval), n 31,017 and 30,990
+banner_b, Holm-adjusted p: 0.494
+true effect (simulator), banner_b minus control: +0.000 orders per user

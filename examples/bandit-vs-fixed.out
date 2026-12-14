@@ -1,0 +1,13 @@
+true effect (simulator), treatment minus control, rate: +0.020
+true rates: control 0.200, treatment 0.220
+batched Thompson sampling, orders lost against the better arm: 54.6 orders (95% interval 52.6 to 56.6, 1,000 repetitions)
+batched Thompson sampling, bias of the final estimate: 0.0040 (rate) (95% interval 0.0035 to 0.0046, 1,000 repetitions)
+batched Thompson sampling, width of its naive (Wald) 95% interval: 0.0342 (rate) (95% interval 0.0337 to 0.0347, 1,000 repetitions)
+batched Thompson sampling, share of users on treatment: 93.2% (95% interval 92.9% to 93.4%, 1,000 repetitions)
+fixed split, orders lost against the better arm: 400.0 orders (95% interval 400.0 to 400.0, 1,000 repetitions)
+fixed split, bias of the final estimate: -0.0000 (rate) (95% interval -0.0003 to 0.0002, 1,000 repetitions)
+fixed split, width of its naive (Wald) 95% interval: 0.0160 (rate) (95% interval 0.0160 to 0.0160, 1,000 repetitions)
+fixed split, share of users on treatment: 50.0% (95% interval 50.0% to 50.0%, 1,000 repetitions)
+batched Thompson sampling, bias as share of the true difference: 20.2% (95% interval 17.3% to 23.1%, 1,000 repetitions)
+batched Thompson sampling, no effect, naive interval excludes zero in 1,000 repetitions: 114 of 1000 (11.4%, [9.6%, 13.5%])
+fixed split, no effect, interval excludes zero in 1,000 repetitions: 42 of 1000 (4.2%, [3.1%, 5.6%])

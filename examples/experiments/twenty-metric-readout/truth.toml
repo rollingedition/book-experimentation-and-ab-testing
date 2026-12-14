@@ -1,0 +1,10 @@
+schema = 1
+experiment = "twenty-metric-readout"
+loads_from = "baseline"
+# Only the planted relative effect is stored here; the expected means come from world.expected_means.
+
+[truth.notifications_opened_per_user]
+relative = 0.06
+
+[truth.favourites_added_per_user]
+relative = 0.05

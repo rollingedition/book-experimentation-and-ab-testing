@@ -1,0 +1,26 @@
+# Chapter test-model-backed-features-and-make-the-call's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.triggered-vs-all]
+say = "The code finds the users whom a stock-out reaches during the test's fourteen days, and checks the split on all assigned users and again on those users. It reads the triggered users' orders per user, and every assigned user's, each with its interval. It then re-assigns the same users many times over to see how far one run can move. Each estimate is printed beside its own truth, and two lines rescale the triggered truth by the triggered share, once for the absolute effect, which matches the diluted truth, and once for the relative effect, which does not."
+
+[examples.offline-vs-online]
+say = "The code draws held-out stock-out cases at each model's accuracy, and counts the top-one hits for the incumbent and for the new model, with an interval for each share. It reads the offline gain as a relative difference. Then it reads the same online run as the triggered-vs-all example, on the triggered users and on every assigned user, each beside its truth."
+
+[examples.readout]
+say = "The code runs the free-delivery test and reads it in the plan's order. It checks the split first, then the balance of the four covariates, then the primary, orders per user, unadjusted and adjusted. It reads each of the three guardrails against its margin, prints each margin on its own line with its unit, prints the word the plan's rule gives, and checks that the word matches the rule. It prints the simulator's truth last."
+
+[terms]
+"+1.000" = "plus one"
+"SDs" = "standard deviations"
+"IRB" = "I R B"
+"top-1" = "top one"
+"McNemar" = "mick-NEE-mar"
+
+[words]
+"stock-out" = "stockout"
+"stock-outs" = "stockouts"
+"Gilotte" = "zhee-LOT"
+"Polonioli" = "pol-oh-NYOH-lee"

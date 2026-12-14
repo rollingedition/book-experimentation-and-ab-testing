@@ -1,0 +1,8 @@
+split check (SRM), p: 0.379
+n: 19,912 control, 20,088 treatment
+true effect (simulator), absolute: +0.009 share of users
+control share: 0.319; treatment share: 0.333
+difference, normal approximation: +0.013, 95% interval [0.004, 0.023]
+difference, posterior: +0.013, 95% interval [0.004, 0.023]
+chance the treatment beats control: 0.998
+expected loss of choosing the treatment, users per 100,000: 0.28
