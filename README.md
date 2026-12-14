@@ -36,7 +36,7 @@ For someone asked to run or read an A/B test who was never taught how.
 Every example runs offline, in a pinned environment, and its output must match the book's. With [uv](https://docs.astral.sh/uv/):
 
 ```sh
-uv venv --python 3.13.14
+uv venv --python 3.13.16
 uv pip install -r examples/requirements.txt
 cd examples && ../.venv/bin/python assign-by-hash.py
 ```
