@@ -54,7 +54,7 @@ pyarrow==26.0.1
     # via tea-tasting
 pygments==2.21.0
     # via pytest
-pyparsing==3.3.3
+pyparsing==3.3.4
     # via matplotlib
 pytest==9.2.0
     # via -r requirements.in
