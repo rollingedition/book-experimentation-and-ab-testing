@@ -52,7 +52,7 @@ pluggy==1.7.0
     # via pytest
 pyarrow==27.0.0
     # via tea-tasting
-pygments==2.21.0
+pygments==2.21.1
     # via pytest
 pyparsing==3.3.4
     # via matplotlib
