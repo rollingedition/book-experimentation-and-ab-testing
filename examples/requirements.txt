@@ -22,7 +22,7 @@ narwhals==2.31.0
     # via
     #   formulaic
     #   tea-tasting
-numpy==2.5.5
+numpy==2.6.0
     # via
     #   -r requirements.in
     #   contourpy
