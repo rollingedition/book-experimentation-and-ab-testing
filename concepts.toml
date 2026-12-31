@@ -22,12 +22,16 @@ section = "the-app-and-the-question"
 [concepts.relations]
 same-as = ["search-and-recommendation/ab-test"]
 broader = ["experiment"]
+contrasts-with = ["artificial-intelligence/paired-comparison"]
 
 [[concepts]]
 id = "arm"
 term = "Arm"
 definition = "An arm is one of the groups that assignment puts users into."
 section = "the-app-and-the-question"
+
+[concepts.relations]
+part-of = ["ab-test"]
 
 [[concepts]]
 id = "control"
@@ -58,6 +62,9 @@ aliases = ["unit of randomisation", "randomisation unit"]
 definition = "The unit is the thing the test assigns."
 section = "the-app-and-the-question"
 
+[concepts.relations]
+prerequisite-of = ["cluster-randomisation"]
+
 [[concepts]]
 id = "potential-outcome"
 term = "Potential outcome"
@@ -71,11 +78,17 @@ term = "Decision rule"
 definition = "A decision rule is the line in the plan that says what the team does for each outcome: ship, iterate or stop."
 section = "what-the-first-readout-shows"
 
+[concepts.relations]
+part-of = ["readout"]
+
 [[concepts]]
 id = "readout"
 term = "Readout"
 definition = "A test ends in a readout, the record that the team decides from."
 section = "what-the-first-readout-shows"
+
+[concepts.relations]
+part-of = ["ab-test"]
 
 [[concepts]]
 id = "primary-metric"
@@ -85,6 +98,7 @@ section = "what-the-first-readout-shows"
 
 [concepts.relations]
 broader = ["metric"]
+prerequisite-of = ["decision-rule"]
 
 [[concepts]]
 id = "guardrail-metric"
@@ -94,6 +108,7 @@ section = "what-the-first-readout-shows"
 
 [concepts.relations]
 broader = ["metric"]
+prerequisite-of = ["decision-rule"]
 
 # Chapter 2, tell-a-difference-from-noise
 
@@ -135,7 +150,7 @@ section = "what-an-interval-and-a-p-value-say"
 
 [concepts.relations]
 close-to = ["search-and-recommendation/p-value"]
-prerequisite-of = ["significant"]
+prerequisite-of = ["significant", "permutation-test"]
 
 [[concepts]]
 id = "significance-level"
@@ -154,6 +169,9 @@ aliases = ["statistically significant"]
 definition = "A result is significant when its p-value is below α, and we always give its interval beside it."
 section = "what-an-interval-and-a-p-value-say"
 
+[concepts.relations]
+prerequisite-of = ["type-m-error", "type-s-error"]
+
 [[concepts]]
 id = "confidence-interval"
 term = "95% confidence interval"
@@ -163,7 +181,9 @@ section = "what-an-interval-and-a-p-value-say"
 
 [concepts.relations]
 close-to = ["search-and-recommendation/confidence-interval"]
+part-of = ["readout"]
 computed-from = ["standard-error"]
+contrasts-with = ["p-value"]
 
 [[concepts]]
 id = "type-i-error"
@@ -172,6 +192,7 @@ definition = "A type I error calls a difference that isn't there"
 section = "what-an-interval-and-a-p-value-say"
 
 [concepts.relations]
+measured-from = ["a-a-test"]
 prerequisite-of = ["family-wise-error-rate"]
 contrasts-with = ["type-ii-error"]
 
@@ -191,6 +212,7 @@ example = "permutation-test"
 
 [concepts.relations]
 close-to = ["search-and-recommendation/permutation-test"]
+implemented-by = ["scipy"]
 
 [[concepts]]
 id = "coverage"
@@ -211,6 +233,9 @@ definition = "A salt is a string hashed with each ID, one per experiment, or one
 section = "hash-users-into-arms"
 example = "hash-buckets"
 
+[concepts.relations]
+contrasts-with = ["data-engineering/hmac"]
+
 [[concepts]]
 id = "bucket"
 term = "Bucket"
@@ -219,8 +244,8 @@ section = "hash-users-into-arms"
 example = "hash-buckets"
 
 [concepts.relations]
-prerequisite-of = ["layer"]
 computed-from = ["salt"]
+prerequisite-of = ["layer", "ramp-up"]
 
 [[concepts]]
 id = "exposed"
@@ -250,6 +275,8 @@ example = "srm-check"
 
 [concepts.relations]
 close-to = ["search-and-recommendation/sample-ratio-mismatch"]
+measured-from = ["exposed", "unit"]
+prerequisite-of = ["ramp-up"]
 
 [[concepts]]
 id = "intent-to-treat-estimate"
@@ -257,6 +284,9 @@ term = "Intent-to-treat estimate"
 definition = "The intent-to-treat estimate, which counts all assigned users and gives a crashed user zero orders"
 section = "the-planted-crash"
 example = "crash-bias"
+
+[concepts.relations]
+close-to = ["causal-inference/intention-to-treat-effect"]
 
 [[concepts]]
 id = "ramp-up"
@@ -273,6 +303,9 @@ term = "Minimum detectable effect"
 aliases = ["MDE"]
 definition = "The minimum detectable effect (MDE) is the smallest true effect that a test is sized to detect at its power and level."
 section = "what-a-test-must-detect"
+
+[concepts.relations]
+implemented-by = ["tea-tasting"]
 
 [[concepts]]
 id = "power"
@@ -294,6 +327,7 @@ example = "sample-size-by-hand"
 
 [concepts.relations]
 computed-from = ["minimum-detectable-effect", "power", "significance-level"]
+implemented-by = ["statsmodels"]
 
 [[concepts]]
 id = "type-m-error"
@@ -318,6 +352,9 @@ term = "Metric"
 definition = "A metric is a number that a test computes for each arm, from a definition written down before the test."
 section = "one-primary-metric-decided-first"
 
+[concepts.relations]
+measured-from = ["arm"]
+
 [[concepts]]
 id = "margin"
 term = "Margin"
@@ -337,6 +374,7 @@ example = "delta-method"
 [concepts.relations]
 close-to = ["data-warehousing/ratio-metric"]
 broader = ["metric"]
+implemented-by = ["tea-tasting"]
 
 [[concepts]]
 id = "a-a-test"
@@ -348,6 +386,7 @@ example = "wrong-unit-aa"
 
 [concepts.relations]
 same-as = ["search-and-recommendation/aa-test"]
+contrasts-with = ["ab-test"]
 
 [[concepts]]
 id = "semantic-layer"
@@ -375,6 +414,7 @@ example = "cuped-by-hand"
 
 [concepts.relations]
 computed-from = ["covariate"]
+implemented-by = ["tea-tasting"]
 
 [[concepts]]
 id = "regression-adjustment"
@@ -384,7 +424,9 @@ section = "regression-adjustment"
 example = "cuped-three-ways"
 
 [concepts.relations]
+close-to = ["causal-inference/regression-adjustment"]
 computed-from = ["covariate"]
+implemented-by = ["statsmodels"]
 
 [[concepts]]
 id = "post-stratification"
@@ -423,6 +465,7 @@ section = "planned-looks-and-alpha-spending"
 
 [concepts.relations]
 part-of = ["group-sequential-test"]
+computed-from = ["significance-level"]
 
 [[concepts]]
 id = "obrien-fleming-spending"
@@ -450,12 +493,18 @@ definition = "The posterior is the prior updated by the data."
 section = "reading-the-odds"
 example = "beta-binomial"
 
+[concepts.relations]
+contrasts-with = ["p-value"]
+
 [[concepts]]
 id = "winners-curse"
 term = "Winner's curse"
 definition = "Among many tests, the largest raw effects are, on average, too large, because a large raw effect is often one whose noise was also large."
 section = "a-prior-from-many-tests"
 example = "upworthy-prior"
+
+[concepts.relations]
+close-to = ["model-evaluation/winners-curse"]
 
 # Chapter 8, test-many-metrics-and-variants
 
@@ -479,6 +528,7 @@ example = "correction-checks"
 [concepts.relations]
 same-as = ["search-and-recommendation/bonferroni-correction"]
 computed-from = ["p-value"]
+implemented-by = ["statsmodels"]
 
 [[concepts]]
 id = "non-inferiority-test"
@@ -507,6 +557,9 @@ definition = "A multi-armed bandit shifts traffic toward the arm that looks best
 section = "bandits-against-a-fixed-split"
 example = "bandit-vs-fixed"
 
+[concepts.relations]
+contrasts-with = ["ab-test"]
+
 [[concepts]]
 id = "regret"
 term = "Regret"
@@ -514,12 +567,18 @@ definition = "regret is the outcome lost to worse arms on the way"
 section = "bandits-against-a-fixed-split"
 example = "bandit-vs-fixed"
 
+[concepts.relations]
+measured-from = ["arm"]
+
 [[concepts]]
 id = "heterogeneous-treatment-effect"
 term = "Heterogeneous treatment effect"
 definition = "A heterogeneous treatment effect is one that differs between groups of users."
 section = "effects-in-segments"
 example = "segment-search"
+
+[concepts.relations]
+contrasts-with = ["causal-inference/average-treatment-effect"]
 
 # Chapter 9, find-what-time-and-users-do-to-a-test
 
@@ -529,6 +588,9 @@ term = "Novelty effect"
 definition = "A novelty effect starts high and fades as users get used to a change"
 section = "novelty-and-primacy"
 example = "effect-by-exposure-day"
+
+[concepts.relations]
+measured-from = ["exposed"]
 
 [[concepts]]
 id = "holdout"
@@ -582,6 +644,9 @@ definition = "Cluster randomisation assigns whole groups, such as cities"
 section = "cities-as-clusters"
 example = "cluster-power"
 
+[concepts.relations]
+contrasts-with = ["causal-inference/difference-in-differences", "causal-inference/staggered-adoption"]
+
 [[concepts]]
 id = "global-effect"
 term = "Global effect"
@@ -589,6 +654,9 @@ context = "causal-inference"
 definition = "The global effect is the difference between everyone treated and everyone in control."
 section = "the-user-level-estimate"
 example = "user-level-vs-global"
+
+[concepts.relations]
+measured-from = ["experimentation/cluster-randomisation", "experimentation/switchback"]
 
 [[concepts]]
 id = "switchback"
@@ -604,7 +672,9 @@ definition = "A block is one city's day."
 section = "switchbacks"
 
 [concepts.relations]
+broader = ["unit"]
 part-of = ["switchback"]
+prerequisite-of = ["carryover"]
 
 [[concepts]]
 id = "sharp-null"
@@ -622,6 +692,9 @@ term = "Carryover"
 definition = "Carryover is one block's arm still acting in the next"
 section = "carryover-and-wash-out"
 example = "carryover"
+
+[concepts.relations]
+prerequisite-of = ["wash-out-period"]
 
 [[concepts]]
 id = "wash-out-period"
@@ -644,6 +717,7 @@ example = "triggered-vs-all"
 
 [concepts.relations]
 computed-from = ["trigger"]
+contrasts-with = ["intent-to-treat-estimate"]
 
 [[concepts]]
 id = "offline-evaluation"
@@ -664,6 +738,9 @@ definition = "Online evaluation runs the model on users, assigned at random, and
 section = "offline-accuracy-against-online-effect"
 example = "offline-vs-online"
 
+[concepts.relations]
+broader = ["experimentation/ab-test"]
+
 [[concepts]]
 id = "balance"
 term = "Balance"
@@ -671,7 +748,8 @@ definition = "Balance means the two arms are alike on each covariate."
 section = "the-readout"
 
 [concepts.relations]
-measured-from = ["covariate"]
+part-of = ["readout"]
+measured-from = ["covariate", "causal-inference/standardised-mean-difference"]
 
 [[concepts]]
 id = "autonomy"
