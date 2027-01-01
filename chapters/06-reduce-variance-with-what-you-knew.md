@@ -12,7 +12,7 @@ The adjustment works only for some measurements. A covariate has to be something
 
 ## A covariate measured before the test {#a-covariate-measured-before-the-test}
 
-A covariate is a measurement of each user used in the analysis besides the arm. This chapter adjusts only for pre-treatment covariates, measured before assignment, which the change cannot move. The test's arms come from the hash rule that [chapter 3](#assign-users-and-check-the-split) checks, so each user's history is whatever it was before the change reached them. No arm can move a day that ended before the test began.
+A covariate is a measurement of each user or other unit, besides its group and its outcome, that an analysis takes into account, such as past spending. In an experiment, one taken before the start can reduce noise without biasing the result. This chapter adjusts only for pre-treatment covariates, measured before assignment, which the change cannot move. The test's arms come from the hash rule that [chapter 3](#assign-users-and-check-the-split) checks, so each user's history is whatever it was before the change reached them. No arm can move a day that ended before the test began.
 
 That is the whole argument for using history. Randomisation gives each arm a fair sample of the same users, so the two arms' histories differ only by chance. A gap in history between the arms says nothing about the change. It is a gap the adjustment can correct, and the correction is only honest because the history was fixed before the change could act on it.
 
@@ -24,14 +24,14 @@ The history has to stop on the day before the test starts, which in this book is
 
 [Chapter 4's sample-size formula](#sample-size-by-formula) takes σ, the spread of one user's outcome, and the users that the formula requires grow with σ squared. Chapter 4 computes {{out:sample-size-by-hand:free-delivery-threshold, users needed for 5% at 80% power, both arms}} users for a 5% effect at 80% power, both arms together, and the plan sets {{out:sample-size-by-hand:free-delivery-threshold, users planned, both arms}} for this test. With a covariate, the spread that matters is the spread of the adjusted outcome. The paper's algebra makes it the unadjusted spread times the square root of one minus the squared correlation between outcome and covariate. The formula's σ squared falls by that factor, and so do the users it requires. The users saved in this section are counted against the same 50,000.
 
-The method is called CUPED, after the paper that introduced it. It subtracts from each user's outcome the part that the covariate predicts. Deng, Xu, Kohavi and Walker (2013) set out the form in a [WSDM paper](https://www.exp-platform.com/Documents/2013-02-CUPED-ImprovingSensitivityOfControlledExperiments.pdf). In the book's notation, with Y the outcome and X the covariate:
+CUPED, short for controlled-experiment using pre-experiment data, is a way to make an A/B test more precise. It adjusts each user's outcome by what their earlier behaviour predicts, which removes variation the change didn't cause, so smaller effects can be detected. Deng, Xu, Kohavi and Walker (2013) introduced it, and set out its form, in a [WSDM paper](https://www.exp-platform.com/Documents/2013-02-CUPED-ImprovingSensitivityOfControlledExperiments.pdf). In the book's notation, with Y the outcome and X the covariate:
 
 ```
 adjusted outcome = Y - theta * (X - mean of X over both arms)
 theta = covariance of Y and X / variance of X
 ```
 
-CUPED subtracts θ times each user's centred pre-test value from their outcome, with θ chosen to remove the most variance. θ is the CUPED coefficient. It is the slope of the outcome on the covariate, so a user with one more order before the test has θ more orders in the test taken away. The adjustment removes the part of each user's test orders that their history predicts. X is centred on its mean over all users in the test, so the adjusted outcome keeps the overall average. Each arm's mean moves by θ times that arm's covariate gap from it, which is what moves the difference below.
+The formula subtracts θ times each user's centred pre-test value from their outcome, with θ chosen to remove the most variance. θ is the CUPED coefficient. It is the slope of the outcome on the covariate, so a user with one more order before the test has θ more orders in the test taken away. The adjustment removes the part of each user's test orders that their history predicts. X is centred on its mean over all users in the test, so the adjusted outcome keeps the overall average. Each arm's mean moves by θ times that arm's covariate gap from it, which is what moves the difference below.
 
 The paper shows one thing about this form that matters here: the variance of the adjusted difference is the unadjusted variance times one minus the squared correlation between the outcome and the covariate. With θ estimated from the test's own data, the adjusted difference is unbiased in large samples, because its bias shrinks as n grows ([Lin 2013](https://arxiv.org/abs/1208.2301)), provided the covariate was measured before assignment. The paper reports that on Bing's experiments the method cut variance by about 50%, which it presents as the same power with half the users. That is one platform's result.
 
@@ -51,7 +51,7 @@ On this run, the adjustment changes what the interval says. The unadjusted inter
 
 ## Check the adjustment with a regression {#regression-adjustment}
 
-Many teams already run regressions on their tests, and they will ask whether the adjustment is one. For this design it gives the same estimate. Regression adjustment is an ordinary least squares fit of the outcome on the arm and on the centred covariate, with standard errors that stay valid when users' outcomes vary by different amounts:
+Many teams already run regressions on their tests, and they will ask whether the adjustment is one. For this design it gives the same estimate. Regression adjustment is a way to estimate a treatment's effect: fit a regression of the outcome on the treatment and on characteristics measured before it. The treatment's coefficient then compares like with like on those characteristics, which can reduce bias in observational data and noise in experiments. Here it is an ordinary least squares fit of the outcome on the arm and on the centred covariate, with standard errors that stay valid when users' outcomes vary by different amounts:
 
 ```
 orders = a + b * treatment + c * (covariate - its mean)
@@ -93,7 +93,7 @@ On this data the two covariates remove the same share to the printed digit, and 
 
 ## Stratify by city {#stratify-by-city}
 
-City is another measure fixed before the test, and it can be used without a regression. Post-stratification splits the test's users by a measure that the change cannot move, here the city, compares treatment and control inside each group, and averages the group differences, weighted by each group's share of the test's users. Stratified randomisation does the splitting at assignment, which this book's hash rule doesn't.
+City is another measure fixed before the test, and it can be used without a regression. Post-stratification is an analysis step that splits an experiment's users into groups by a trait the change can't affect, such as country, compares treatment and control within each group, then averages the differences, weighted by group size. It makes the estimate more precise when outcomes differ between the groups. Here the groups are the cities, and each one's weight is its share of the test's users. Stratified randomisation does the splitting at assignment, which this book's hash rule doesn't.
 
 A city is a fixed attribute of the user, and the change cannot move it, so it meets [the same condition as the covariate in the first section](#a-covariate-measured-before-the-test). Each group must hold users in both arms. A group with users in one arm only has no difference to average.
 

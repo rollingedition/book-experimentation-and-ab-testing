@@ -27,7 +27,7 @@ contrasts-with = ["artificial-intelligence/paired-comparison"]
 [[concepts]]
 id = "arm"
 term = "Arm"
-definition = "An arm is one of the groups that assignment puts users into."
+definition = "An arm is one of the versions being compared in an experiment, such as the current version or a proposed change, together with the users or items that get it."
 section = "the-app-and-the-question"
 
 [concepts.relations]
@@ -37,7 +37,7 @@ part-of = ["ab-test"]
 id = "control"
 term = "Control"
 aliases = ["control arm"]
-definition = "The control is the arm that keeps the app as it is"
+definition = "The control is the group in an experiment that keeps the current version, while the treatment group gets the change. Comparing the two gives an estimate of what the change did."
 section = "the-app-and-the-question"
 
 [concepts.relations]
@@ -48,7 +48,7 @@ broader = ["arm"]
 id = "treatment"
 term = "Treatment"
 aliases = ["treatment arm"]
-definition = "the treatment is the arm that gets the change"
+definition = "The treatment is the change that an experiment tests, such as a new checkout page, and also the group that gets it, which is compared with the control group."
 section = "the-app-and-the-question"
 
 [concepts.relations]
@@ -59,7 +59,7 @@ broader = ["arm"]
 id = "unit"
 term = "Unit"
 aliases = ["unit of randomisation", "randomisation unit"]
-definition = "The unit is the thing the test assigns."
+definition = "The unit of randomisation, or unit, is what an experiment assigns to one group or another, such as a user, a session or a city. Counting a smaller unit as independent, such as each session of an assigned user, usually makes a result look more certain than it is."
 section = "the-app-and-the-question"
 
 [concepts.relations]
@@ -69,13 +69,13 @@ prerequisite-of = ["cluster-randomisation"]
 id = "potential-outcome"
 term = "Potential outcome"
 context = "causal-inference"
-definition = "Each user has two potential outcomes: the orders the user would place with the button, and the orders the user would place without it."
+definition = "A potential outcome is the result a person would have under one condition, such as with a change or without it, whether or not that is the condition they got. Everyone has one for each condition, but only one is ever seen, so effects must be estimated from groups."
 section = "the-app-and-the-question"
 
 [[concepts]]
 id = "decision-rule"
 term = "Decision rule"
-definition = "A decision rule is the line in the plan that says what the team does for each outcome: ship, iterate or stop."
+definition = "A decision rule is a statement, written before an experiment starts, of what the team will do for each possible result: ship the change, revise it or drop it. Writing it first stops the result from shaping the standard it's judged by."
 section = "what-the-first-readout-shows"
 
 [concepts.relations]
@@ -84,7 +84,7 @@ part-of = ["readout"]
 [[concepts]]
 id = "readout"
 term = "Readout"
-definition = "A test ends in a readout, the record that the team decides from."
+definition = "A readout is the written summary of a finished experiment: the plan, the results with their uncertainty, and the decision. The team decides from it whether to ship the change, and keeps it as a record of why."
 section = "what-the-first-readout-shows"
 
 [concepts.relations]
@@ -93,7 +93,7 @@ part-of = ["ab-test"]
 [[concepts]]
 id = "primary-metric"
 term = "Primary metric"
-definition = "The primary metric is the one that the decision rests on."
+definition = "The primary metric is the one measure, chosen before an experiment starts, that the decision about the change rests on. Other metrics can show harm that stops a launch, or help explain the result, but a gain in one of them doesn't make the change a success."
 section = "what-the-first-readout-shows"
 
 [concepts.relations]
@@ -103,7 +103,7 @@ prerequisite-of = ["decision-rule"]
 [[concepts]]
 id = "guardrail-metric"
 term = "Guardrail metric"
-definition = "A guardrail metric is one that must not get worse by more than its margin"
+definition = "A guardrail metric is a measure that an experiment watches for harm, such as cancellations, while another metric is the one meant to improve. If it gets worse by more than a margin agreed beforehand, the change normally isn't shipped."
 section = "what-the-first-readout-shows"
 
 [concepts.relations]
@@ -135,7 +135,7 @@ close-to = ["search-and-recommendation/standard-error"]
 [[concepts]]
 id = "null-hypothesis"
 term = "Null hypothesis"
-definition = "The null hypothesis is the assumption that the change does nothing to the metric."
+definition = "The null hypothesis is a statistical test's starting assumption, usually that there is no real effect or difference, such as between two versions of a page. The test measures how surprising the data would be if that were true."
 section = "what-an-interval-and-a-p-value-say"
 
 [concepts.relations]
@@ -156,7 +156,7 @@ prerequisite-of = ["significant", "permutation-test"]
 id = "significance-level"
 term = "Significance level"
 aliases = ["alpha", "α"]
-definition = "The significance level, written α (alpha), is the share of no-change tests we accept calling a difference, and this book sets it at 0.05."
+definition = "The significance level, written α (alpha), is the chance you accept, before running a test, of calling a difference real when there is none. It's the limit that a test's p-value is compared with, often 0.05."
 section = "what-an-interval-and-a-p-value-say"
 
 [concepts.relations]
@@ -166,7 +166,7 @@ prerequisite-of = ["significant"]
 id = "significant"
 term = "Significant"
 aliases = ["statistically significant"]
-definition = "A result is significant when its p-value is below α, and we always give its interval beside it."
+definition = "Significant, or statistically significant, describes a result that would be unlikely if there were no real effect: its p-value is below a limit set in advance, often 5%. It doesn't mean that the effect is large or important."
 section = "what-an-interval-and-a-p-value-say"
 
 [concepts.relations]
@@ -176,7 +176,7 @@ prerequisite-of = ["type-m-error", "type-s-error"]
 id = "confidence-interval"
 term = "95% confidence interval"
 aliases = ["95% interval", "confidence interval"]
-definition = "A 95% confidence interval comes from a procedure that, over re-runs of the test, covers the true effect 95% of the time."
+definition = "A 95% confidence interval is a range of values around an estimate, computed so that, if the experiment were repeated many times, 95% of the ranges would contain the true value. A narrow interval means a precise estimate; a wide one means the data leave much open."
 section = "what-an-interval-and-a-p-value-say"
 
 [concepts.relations]
@@ -206,7 +206,7 @@ section = "what-an-interval-and-a-p-value-say"
 [[concepts]]
 id = "permutation-test"
 term = "Permutation test"
-definition = "A permutation test gets a p-value from the data alone."
+definition = "A permutation test is a significance test that shuffles which group each result belongs to, many times, and recomputes the difference each time. The p-value is the share of shuffles whose difference is at least as large as the one observed."
 section = "a-test-without-a-formula"
 example = "permutation-test"
 
@@ -217,7 +217,7 @@ implemented-by = ["scipy"]
 [[concepts]]
 id = "coverage"
 term = "Coverage"
-definition = "Coverage is the share of re-runs whose interval contains the true effect."
+definition = "Coverage, for a confidence interval, is the share of repeated experiments whose interval would contain the true effect. A 95% interval should have 95% coverage; less means that it misses the truth more often than it claims."
 section = "how-often-the-interval-covers-the-truth"
 example = "coverage"
 
@@ -229,7 +229,7 @@ measured-from = ["confidence-interval"]
 [[concepts]]
 id = "salt"
 term = "Salt"
-definition = "A salt is a string hashed with each ID, one per experiment, or one per layer when experiments share a layer"
+definition = "A salt, in an experiment, is a string added to each user's ID before hashing it to decide which version the user gets. A different salt for each experiment keeps its split of users unrelated to the others'."
 section = "hash-users-into-arms"
 example = "hash-buckets"
 
@@ -239,7 +239,7 @@ contrasts-with = ["data-engineering/hmac"]
 [[concepts]]
 id = "bucket"
 term = "Bucket"
-definition = "a bucket is the hash reduced to one of 10,000 numbers"
+definition = "A bucket is one of a fixed number of slots that users are sorted into by hashing their ID. An experiment gives each version a range of buckets, so a user always gets the same version without the assignment being stored."
 section = "hash-users-into-arms"
 example = "hash-buckets"
 
@@ -250,7 +250,7 @@ prerequisite-of = ["layer", "ramp-up"]
 [[concepts]]
 id = "exposed"
 term = "Exposed"
-definition = "A user is exposed when the app first logs that they saw their arm."
+definition = "Exposed, in an experiment, describes a user who reached the point where the versions differ, rather than one who was only assigned to a version. Counting only exposed users can remove noise from people the change couldn't have affected, but it skews the result if the change itself affects who is counted."
 section = "who-counts-as-in-the-test"
 
 [[concepts]]
@@ -281,7 +281,7 @@ prerequisite-of = ["ramp-up"]
 [[concepts]]
 id = "intent-to-treat-estimate"
 term = "Intent-to-treat estimate"
-definition = "The intent-to-treat estimate, which counts all assigned users and gives a crashed user zero orders"
+definition = "An intent-to-treat estimate is an experiment's result computed over everyone assigned to each group, whether or not they received or used the change. It keeps the groups comparable, but it dilutes the effect when many people never saw the change."
 section = "the-planted-crash"
 example = "crash-bias"
 
@@ -321,7 +321,7 @@ computed-from = ["type-ii-error"]
 [[concepts]]
 id = "sample-size"
 term = "Sample size"
-definition = "The sample size is the number of users per arm that gives the test that power at that MDE."
+definition = "The sample size is the number of users or items in an experiment, given for each group or in total, so check which. It should be chosen beforehand, large enough to give the test a good chance of detecting the smallest effect that would matter."
 section = "what-a-test-must-detect"
 example = "sample-size-by-hand"
 
@@ -367,7 +367,7 @@ part-of = ["guardrail-metric"]
 [[concepts]]
 id = "ratio-metric"
 term = "Ratio metric"
-definition = "A ratio metric gives each user two numbers, the cents they spent and the orders they placed, and the metric is the first total over the second."
+definition = "A ratio metric is a metric that divides one total by another, such as revenue by orders. Because both amounts vary from user to user, its uncertainty can't be computed as if it were a plain average per user."
 section = "ratio-metrics-and-the-delta-method"
 example = "delta-method"
 
@@ -391,7 +391,7 @@ contrasts-with = ["ab-test"]
 [[concepts]]
 id = "semantic-layer"
 term = "Semantic layer"
-definition = "A semantic layer writes down the joins, grains and ratios once, so that every query computes a ratio the same way."
+definition = "A semantic layer is a shared set of definitions, kept between a data warehouse and the tools that query it, that states each metric, dimension and join once. Every report or agent then computes the same metric the same way."
 section = "metrics-as-code"
 
 [concepts.relations]
@@ -402,13 +402,13 @@ same-as = ["data-warehousing/semantic-layer"]
 [[concepts]]
 id = "covariate"
 term = "Covariate"
-definition = "A covariate is a measurement of each user used in the analysis besides the arm."
+definition = "A covariate is a measurement of each user or other unit, besides its group and its outcome, that an analysis takes into account, such as past spending. In an experiment, one taken before the start can reduce noise without biasing the result."
 section = "a-covariate-measured-before-the-test"
 
 [[concepts]]
 id = "cuped"
 term = "CUPED"
-definition = "CUPED subtracts θ times each user's centred pre-test value from their outcome, with θ chosen to remove the most variance."
+definition = "CUPED, short for controlled-experiment using pre-experiment data, is a way to make an A/B test more precise. It adjusts each user's outcome by what their earlier behaviour predicts, which removes variation the change didn't cause, so smaller effects can be detected."
 section = "adjust-with-cuped"
 example = "cuped-by-hand"
 
@@ -419,7 +419,7 @@ implemented-by = ["tea-tasting"]
 [[concepts]]
 id = "regression-adjustment"
 term = "Regression adjustment"
-definition = "Regression adjustment is an ordinary least squares fit of the outcome on the arm and on the centred covariate, with standard errors that stay valid when users' outcomes vary by different amounts"
+definition = "Regression adjustment is a way to estimate a treatment's effect: fit a regression of the outcome on the treatment and on characteristics measured before it. The treatment's coefficient then compares like with like on those characteristics, which can reduce bias in observational data and noise in experiments."
 section = "regression-adjustment"
 example = "cuped-three-ways"
 
@@ -431,7 +431,7 @@ implemented-by = ["statsmodels"]
 [[concepts]]
 id = "post-stratification"
 term = "Post-stratification"
-definition = "Post-stratification splits the test's users by a measure that the change cannot move, here the city, compares treatment and control inside each group, and averages the group differences, weighted by each group's share of the test's users."
+definition = "Post-stratification is an analysis step that splits an experiment's users into groups by a trait the change can't affect, such as country, compares treatment and control within each group, then averages the differences, weighted by group size. It makes the estimate more precise when outcomes differ between the groups."
 section = "stratify-by-city"
 example = "post-stratify-by-city"
 
@@ -443,7 +443,7 @@ computed-from = ["covariate"]
 [[concepts]]
 id = "peeking"
 term = "Peeking"
-definition = "Peeking is the habit of looking at a running test."
+definition = "Peeking is checking an experiment's results while it is still running and stopping as soon as they look significant. Each extra look is another chance to be fooled by noise, so false positives become more common."
 section = "peeking-at-an-a-a-test"
 example = "peeking-aa"
 
@@ -460,7 +460,7 @@ example = "group-sequential"
 [[concepts]]
 id = "alpha-spending"
 term = "Alpha spending"
-definition = "The part of the level each look uses is its spend, and the rule for spending it across the looks is the alpha spending."
+definition = "Alpha spending is a rule for experiments whose results are checked more than once: it divides the allowed false positive rate among the checks. Each look uses up a share, so looking early doesn't raise the overall chance of a false positive."
 section = "planned-looks-and-alpha-spending"
 
 [concepts.relations]
@@ -470,7 +470,7 @@ computed-from = ["significance-level"]
 [[concepts]]
 id = "obrien-fleming-spending"
 term = "O'Brien-Fleming-type spending"
-definition = "An O'Brien-Fleming-type spending keeps the early boundaries very strict and leaves most of the level for the end."
+definition = "O'Brien-Fleming-type spending is a rule for sharing out a test's false positive rate when results are checked several times. It makes early stopping hard and keeps most of the rate for the final look, which stays close to an ordinary test."
 section = "planned-looks-and-alpha-spending"
 
 [concepts.relations]
@@ -480,7 +480,7 @@ contrasts-with = ["pocock-spending"]
 [[concepts]]
 id = "pocock-spending"
 term = "Pocock-type spending"
-definition = "A Pocock-type spending keeps every boundary near the others."
+definition = "Pocock-type spending is a rule for dividing a test's false positive rate among several checks of its results. It sets a similar bar at every look, so stopping early is easier, but the final look is stricter than an ordinary test."
 section = "planned-looks-and-alpha-spending"
 
 [concepts.relations]
@@ -489,7 +489,7 @@ broader = ["alpha-spending"]
 [[concepts]]
 id = "posterior"
 term = "Posterior"
-definition = "The posterior is the prior updated by the data."
+definition = "The posterior is what a Bayesian analysis concludes about an unknown quantity after seeing the data. It is a probability distribution that combines the prior, what was believed beforehand, with the evidence."
 section = "reading-the-odds"
 example = "beta-binomial"
 
@@ -521,7 +521,7 @@ prerequisite-of = ["bonferroni"]
 [[concepts]]
 id = "bonferroni"
 term = "Bonferroni"
-definition = "Bonferroni keeps the family-wise error rate at 5% by multiplying each p-value by the number of tests"
+definition = "The Bonferroni correction is an adjustment for running several significance tests at once: divide the significance threshold by the number of tests, or multiply each p-value by it. It keeps the chance of any false positive across all the tests within the chosen level."
 section = "correcting-for-many-tests"
 example = "correction-checks"
 
@@ -533,7 +533,7 @@ implemented-by = ["statsmodels"]
 [[concepts]]
 id = "non-inferiority-test"
 term = "Non-inferiority test"
-definition = "A non-inferiority test passes when the interval rules out harm larger than the guardrail's margin."
+definition = "A non-inferiority test checks that a change isn't worse than the current version by more than a small margin agreed beforehand. It passes when the confidence interval rules out any harm larger than that margin."
 section = "guardrails-as-non-inferiority"
 example = "guardrail-non-inferiority"
 
@@ -543,7 +543,7 @@ computed-from = ["confidence-interval", "margin"]
 [[concepts]]
 id = "variant"
 term = "Variant"
-definition = "A variant is any changed arm of a test with more than one."
+definition = "A variant is one of the versions compared in an experiment, such as a page with a new button colour. It usually means a changed version, set against the unchanged one, the control, though some tools count the control as a variant too."
 section = "three-variants-at-once"
 example = "three-variants"
 
@@ -563,7 +563,7 @@ contrasts-with = ["ab-test"]
 [[concepts]]
 id = "regret"
 term = "Regret"
-definition = "regret is the outcome lost to worse arms on the way"
+definition = "Regret is the total outcome that a test loses by giving some users worse options, compared with giving everyone the best one from the start. Tests that shift users toward the better option as they learn aim to keep it low."
 section = "bandits-against-a-fixed-split"
 example = "bandit-vs-fixed"
 
@@ -595,7 +595,7 @@ measured-from = ["exposed"]
 [[concepts]]
 id = "holdout"
 term = "Holdout"
-definition = "A holdout keeps a small share of users off a launched change for months"
+definition = "In product experiments, a holdout is a small share of users, chosen at random, who don't get a change after it launches to everyone else, often for months. Comparing them with the rest estimates the change's long-term effect."
 section = "holdouts-and-surrogates"
 
 [concepts.relations]
@@ -613,7 +613,7 @@ broader = ["metric"]
 [[concepts]]
 id = "surrogacy"
 term = "Surrogacy"
-definition = "surrogacy: the primary outcome must be independent of the treatment once the surrogates are known"
+definition = "Surrogacy is the assumption that a treatment affects a long-term outcome only through earlier measurements, called surrogates. An effect on something quick to measure, such as first-month use, can stand in for the effect on yearly revenue only if the assumption holds."
 section = "holdouts-and-surrogates"
 
 [concepts.relations]
@@ -630,7 +630,7 @@ section = "users-who-share-couriers"
 id = "icc"
 term = "ICC"
 aliases = ["intracluster correlation"]
-definition = "The ICC is the share of variance in a user's orders that lies between cities."
+definition = "The intracluster correlation (ICC) is the share of a measure's total variation that lies between groups rather than within them, such as between schools. The higher it is, the less new information each extra member of a group adds."
 section = "cities-as-clusters"
 example = "cluster-power"
 
@@ -640,7 +640,7 @@ prerequisite-of = ["cluster-randomisation"]
 [[concepts]]
 id = "cluster-randomisation"
 term = "Cluster randomisation"
-definition = "Cluster randomisation assigns whole groups, such as cities"
+definition = "Cluster randomisation is an experiment design that assigns whole groups, such as cities or schools, to treatment or control instead of assigning individuals. It is used when people in the same group could affect each other's results."
 section = "cities-as-clusters"
 example = "cluster-power"
 
@@ -661,14 +661,14 @@ measured-from = ["experimentation/cluster-randomisation", "experimentation/switc
 [[concepts]]
 id = "switchback"
 term = "Switchback"
-definition = "A switchback treats each city on some of its days and not others, so every city has both arms."
+definition = "A switchback is an experiment that turns a change on and off over time in the same place, such as a city, in random order, and compares the on and off periods. It's used when users in one place affect each other."
 section = "switchbacks"
 example = "switchback"
 
 [[concepts]]
 id = "block"
 term = "Block"
-definition = "A block is one city's day."
+definition = "A block, in an experiment that switches whole markets between versions over time, is the unit that gets one version, such as one city for one day. All users in it see the same thing, which limits how much users of one version affect users of the other."
 section = "switchbacks"
 
 [concepts.relations]
@@ -680,7 +680,7 @@ prerequisite-of = ["carryover"]
 id = "sharp-null"
 term = "Sharp null"
 context = "causal-inference"
-definition = "the sharp null, which says that the change has no effect at any time point"
+definition = "The sharp null is the hypothesis that a change has no effect on any single unit, not only that the average effect is zero. If it holds, every outcome would have been the same under any other assignment, and randomisation tests rely on that."
 section = "switchbacks"
 
 [concepts.relations]
@@ -689,7 +689,7 @@ broader = ["experimentation/null-hypothesis"]
 [[concepts]]
 id = "carryover"
 term = "Carryover"
-definition = "Carryover is one block's arm still acting in the next"
+definition = "Carryover is the effect of one condition of an experiment lasting into the period when the next one is being measured. It matters in experiments that switch the same place or person back and forth, because it blurs the difference between the two."
 section = "carryover-and-wash-out"
 example = "carryover"
 
@@ -699,7 +699,7 @@ prerequisite-of = ["wash-out-period"]
 [[concepts]]
 id = "wash-out-period"
 term = "Wash-out period"
-definition = "a wash-out period is the start of each block left out of the analysis"
+definition = "A wash-out period is a stretch of time left out of an experiment's analysis right after a switch between treatment and control. It gives the effects of the previous condition time to fade, so less of them leaks into the next one."
 section = "carryover-and-wash-out"
 example = "carryover"
 
@@ -711,7 +711,7 @@ part-of = ["block"]
 [[concepts]]
 id = "triggered-analysis"
 term = "Triggered analysis"
-definition = "A triggered analysis keeps only users the change could affect"
+definition = "A triggered analysis of an experiment counts, in every group, only the users the change could have affected, such as those who reached the changed page. Leaving out everyone else removes noise, so smaller effects can be detected, as long as the change itself doesn't alter who is counted."
 section = "trigger-on-the-stock-out"
 example = "triggered-vs-all"
 
@@ -744,7 +744,7 @@ broader = ["experimentation/ab-test"]
 [[concepts]]
 id = "balance"
 term = "Balance"
-definition = "Balance means the two arms are alike on each covariate."
+definition = "Balance is how alike an experiment's groups are on characteristics measured before it starts, such as age or past activity. Random assignment gives it on average, so a gap too large for chance is a sign that something went wrong in the assignment."
 section = "the-readout"
 
 [concepts.relations]
@@ -760,7 +760,7 @@ section = "experiments-on-people"
 [[concepts]]
 id = "chance-to-beat-control"
 term = "Chance to beat control"
-definition = "the chance to beat control, which is the posterior probability that the treatment's share is higher than control's"
+definition = "Chance to beat control is the probability, given the data and a prior belief, that the treatment in an experiment is better than the control. It comes from a Bayesian analysis, and a p-value doesn't measure it."
 section = "reading-the-odds"
 example = "beta-binomial"
 
@@ -780,7 +780,7 @@ computed-from = ["posterior"]
 [[concepts]]
 id = "false-discovery-rate"
 term = "False discovery rate"
-definition = "the false discovery rate, which is the expected share of false wins among the wins"
+definition = "The false discovery rate is the expected share of false positives among all the results called significant. When many tests are run, holding it at 5% means that at most about one in twenty of the declared findings is expected to be false."
 section = "correcting-for-many-tests"
 example = "correction-checks"
 
@@ -790,7 +790,7 @@ contrasts-with = ["family-wise-error-rate"]
 [[concepts]]
 id = "always-valid-p-value"
 term = "Always-valid p-value"
-definition = "an always-valid p-value: for any day on which the reader stops, the chance that the p-value has fallen to a level s or lower is at most s"
+definition = "An always-valid p-value is a p-value that stays correct however often you look at a running test and whenever you stop. If there's no real effect, the chance that it ever falls to 0.05 or below is at most 5%."
 section = "always-valid-tests"
 example = "msprt"
 
