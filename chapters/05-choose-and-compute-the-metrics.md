@@ -57,7 +57,7 @@ The share of users who ordered rose from {{out:reorder-button-metrics:control us
 
 ## Ratio metrics and the delta method {#ratio-metrics-and-the-delta-method}
 
-Basket cents per order is a ratio, and the standard error that [chapter 2](#standard-error-and-the-welch-test) used does not apply to it directly. Chapter 2 gave each user one number and took the standard error of the mean of those numbers. A ratio metric gives each user two numbers, the cents they spent and the orders they placed, and the metric is the first total over the second. The spread of the ratio depends on how each user's two numbers move together, and the usual formula ignores that.
+A ratio metric is a metric that divides one total by another, such as revenue by orders. Because both amounts vary from user to user, its uncertainty can't be computed as if it were a plain average per user. So the standard error that [chapter 2](#standard-error-and-the-welch-test) used does not apply to it directly. Chapter 2 gave each user one number and took the standard error of the mean of those numbers. Basket cents per order gives each user two numbers, the cents they spent and the orders they placed, and the metric is the first total over the second. The spread of the ratio depends on how each user's two numbers move together, and the usual formula ignores that.
 
 The delta method handles this with a straight-line approximation. For each arm it takes the arm's ratio, R, and gives each user a residual: the user's cents, c, minus R times the user's orders, d. The residuals average to zero, and their variance, scaled by the number of users and the average orders per user, gives the variance of the ratio:
 
@@ -137,7 +137,7 @@ The 99th percentile is a judgement, made here, and the example does not test any
 
 A metric's definition should live in one place, and every analysis should read it from there. This book keeps eight of its metrics in `lib/metrics.py`, in a registry named `METRICS`: orders per user, users ordering, sessions per user, orders per session, basket cents per order, revenue cents per user, delivery minutes per order and cancellation rate. Each is one `MetricSpec`, which gives its name, its kind, the columns that it sums and its unit. The ratio analyses in this chapter read the spec rather than re-typing its formula.
 
-[Business Intelligence with Agents](https://rollingedition.com/business-intelligence-with-agents/s/semantic-layer) makes the same argument for a company's queries. A semantic layer writes down the joins, grains and ratios once, so that every query computes a ratio the same way. The registry plays that role for a test's analysis.
+[Business Intelligence with Agents](https://rollingedition.com/business-intelligence-with-agents/s/semantic-layer) makes the same argument for a company's queries. A semantic layer is a shared set of definitions, kept between a data warehouse and the tools that query it, that states each metric, dimension and join once. Every report or agent then computes the same metric the same way. The layer also settles each metric's grain and how its ratio is computed. The registry plays that role for a test's analysis.
 
 A second implementation is a useful check on the first. The tea-tasting package, at version {{version:tea-tasting}}, has a ratio metric of its own, `RatioOfMeans`, and it can be run on the same data as the delta method.
 

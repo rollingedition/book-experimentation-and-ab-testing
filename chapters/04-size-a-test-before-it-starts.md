@@ -16,7 +16,9 @@ The reorder button's question has two parts. How large a change would matter to 
 
 Think of an estimate as a number that moves from one run of the same test to the next, as [chapter 2](#tell-a-difference-from-noise) shows. A change that is large compared with that movement stands out. A change that is small compared with it does not stand out, however carefully the test is run. A sizing fixes how many users it takes for a change of a given size to stand out.
 
-Three terms carry the argument. Power is the chance that a test detects a true effect of a given size. The minimum detectable effect (MDE) is the smallest true effect that a test is sized to detect at its power and level. The sample size is the number of users per arm that gives the test that power at that MDE. The level, written α, is defined in [chapter 2](#tell-a-difference-from-noise), and this chapter keeps it at 5%. The power is one minus β, where β is the type II error rate that chapter 2 also defines.
+Three terms carry the argument. Power is the chance that a test detects a true effect of a given size. The minimum detectable effect (MDE) is the smallest true effect that a test is sized to detect at its power and level. The level, written α, is defined in [chapter 2](#tell-a-difference-from-noise), and this chapter keeps it at 5%. The power is one minus β, where β is the type II error rate that chapter 2 also defines.
+
+The third term is what a sizing usually solves for. The sample size is the number of users or items in an experiment, given for each group or in total, so check which. It should be chosen beforehand, large enough to give the test a good chance of detecting the smallest effect that would matter. In this book's sizing, it is the number of users per arm that gives the test that power at that MDE.
 
 Fix any two of the three and the third follows. A test with 80% power and a 5% level has an MDE that, for a given metric's spread and mean, depends only on its users per arm. A team that wants a particular MDE gets its users from the formula in the next section.
 

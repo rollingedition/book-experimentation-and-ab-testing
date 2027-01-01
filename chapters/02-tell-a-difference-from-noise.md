@@ -50,11 +50,13 @@ Both checks are asserted in the example, so a mismatch fails the run. The hand a
 
 The hand calculation ends in two numbers, an interval and a p-value, and both invite readings that the numbers don't support. A p-value looks like a verdict, and an interval looks like a range where the truth must be. The definitions that follow set out what each one measures, so the readings can be checked against them.
 
-A test starts by supposing that the button did nothing, and then measures how surprising the observed gap would be if that were so. The null hypothesis is the assumption that the change does nothing to the metric. The p-value is the probability, if the null hypothesis and the test's assumptions hold, of a difference at least as large as the one measured, in either direction.
+The null hypothesis is a statistical test's starting assumption, usually that there is no real effect or difference, such as between two versions of a page. The test measures how surprising the data would be if that were true. Here the assumption is that the button does nothing to orders per user, and the data are the gap between the two arms. One number measures the surprise. The p-value is the probability, if the null hypothesis and the test's assumptions hold, of a difference at least as large as the one measured, in either direction.
 
-The significance level, written α (alpha), is the share of no-change tests we accept calling a difference, and this book sets it at 0.05. A result is significant when its p-value is below α, and we always give its interval beside it.
+The significance level, written α (alpha), is the chance you accept, before running a test, of calling a difference real when there is none. It's the limit that a test's p-value is compared with, often 0.05. This book uses that value.
 
-The interval answers a different question. A 95% confidence interval comes from a procedure that, over re-runs of the test, covers the true effect 95% of the time.
+Significant, or statistically significant, describes a result that would be unlikely if there were no real effect: its p-value is below a limit set in advance, often 5%. It doesn't mean that the effect is large or important. In this book the limit is α, and we always give the result's interval beside the word.
+
+The interval answers a different question. A 95% confidence interval is a range of values around an estimate, computed so that, if the experiment were repeated many times, 95% of the ranges would contain the true value. A narrow interval means a precise estimate; a wide one means the data leave much open. Here the true value is the button's effect on orders per user, and the repeats are re-runs of its test.
 
 Two errors follow from the decision. A type I error calls a difference that isn't there; a type II error misses one that is. The type II error rate is written β, and power is one minus β. [Chapter 4](#size-a-test-before-it-starts) returns to the type II error, because sizing a test is the job of choosing how small a difference to catch.
 
@@ -72,9 +74,9 @@ The second misreading is the interval as a range of likely truths. The 95% belon
 
 ## A test without a formula: the permutation test {#a-test-without-a-formula}
 
-[The Welch p-value](#standard-error-and-the-welch-test) rests on the t distribution and on each arm's variance. A team may not trust those assumptions for its metric, or may have a metric with no formula at all. A permutation test gets a p-value from the data alone. It shuffles the arm labels many times and counts how often a shuffled difference is at least as large as the real one, in either direction.
+[The Welch p-value](#standard-error-and-the-welch-test) rests on the t distribution and on each arm's variance. A team may not trust those assumptions for its metric, or may have a metric with no formula at all. A permutation test is a significance test that shuffles which group each result belongs to, many times, and recomputes the difference each time. The p-value is the share of shuffles whose difference is at least as large as the one observed. The test gets its p-value from the data alone, with no formula for the spread.
 
-The reasoning is short. If the button did nothing, the labels "control" and "treatment" would be arbitrary: any user could carry either one, and nothing about the orders would change. So the test pools the users, deals them into two arms at random, measures the gap, and repeats that many times. The share of shuffles with a gap at least as large as the observed one, in either direction, is the p-value. Its null hypothesis is the one [scipy's documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html) states for independent samples, that the data are randomly sampled from the same distribution, so the labels carry no information.
+The reasoning is short. If the button did nothing, the labels "control" and "treatment" would be arbitrary: any user could carry either one, and nothing about the orders would change. So the test pools the users, deals them into two arms at random, measures the gap, and repeats that many times. A shuffled gap counts when it is at least as large as the observed one in either direction. The test's null hypothesis is the one [scipy's documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html) states for independent samples, that the data are randomly sampled from the same distribution, so the labels carry no information.
 
 [Example: permutation-test](../examples/permutation-test.py)
 
@@ -102,7 +104,7 @@ The count is a rate over tests with no change. It says nothing about what share 
 
 The 95% promise is about a procedure run many times, and a team sees one interval. So the question is whether intervals built this way cover the true effect as often as their 95% claims. [Greenland and colleagues](https://doi.org/10.1007/s10654-016-0149-3) state the property for confidence intervals: over repeated valid applications, about 95% of 95% intervals will contain the true effect. The simulator lets the book check it, because the true effect is known.
 
-Coverage is the share of re-runs whose interval contains the true effect. Here the reorder-button test is repeated {{out:coverage:intervals}} times, with the users dealt into two arms of {{out:coverage:n per arm}} each time, and each re-run builds Welch's 95% interval, as [the Welch section](#standard-error-and-the-welch-test) does, and checks it against the true effect (simulator).
+Coverage, for a confidence interval, is the share of repeated experiments whose interval would contain the true effect. A 95% interval should have 95% coverage; less means that it misses the truth more often than it claims. Here the reorder-button test is repeated {{out:coverage:intervals}} times, with the users dealt into two arms of {{out:coverage:n per arm}} each time, and each re-run builds Welch's 95% interval, as [the Welch section](#standard-error-and-the-welch-test) does, and checks it against the true effect (simulator).
 
 [Example: coverage](../examples/coverage.py)
 
