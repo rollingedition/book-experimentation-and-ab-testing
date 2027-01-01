@@ -12,7 +12,7 @@ The chapter follows the order in which a team meets the problem. It fixes which 
 
 ## Name one primary metric before the test {#one-primary-metric-decided-first}
 
-A metric is a number that a test computes for each arm, from a definition written down before the test. A test needs one metric that the decision rests on, and it needs the metrics that could stop a launch. [Chapter 1](#what-the-first-readout-shows) gave the two roles: the primary metric is the one that the decision rests on, and a guardrail metric is one that must not get worse by more than its margin.
+A metric, in an experiment, is a number computed in the same way for every group, such as orders per user, so that the groups can be compared on it. Its definition is written down before the test, so that the results can't shape what is measured. A test needs one metric that the decision rests on, and it needs the metrics that could stop a launch. [Chapter 1](#what-the-first-readout-shows) gave the two roles: the primary metric is the one that the decision rests on, and a guardrail metric is one that must not get worse by more than its margin.
 
 The free-delivery plan names orders per user as its primary metric, and three guardrails. These are the lines of the plan that set the metrics, with its comments left out:
 
@@ -27,7 +27,7 @@ cancellation_rate = 0.005
 revenue_cents_per_user_relative = -0.02
 ```
 
-A margin is how far a guardrail may move the wrong way before the team treats the change as harm. The plan sets each margin before any data arrive: delivery time may rise by one minute per order, the cancellation rate by 0.005 of placed orders, and revenue per user may fall by 2% of its control mean. The other metrics are read and reported, and the decision rule never reads them. They can explain a result, such as a rise in orders that came with fewer sessions, but they cannot ship or stop a test.
+A margin, in an experiment, is the largest worsening that a team will accept in a metric it watches for harm, such as page load time. It's set before the data arrive, so that the result can't influence it. The plan gives each guardrail one: delivery time may rise by one minute per order, the cancellation rate by 0.005 of placed orders, and revenue per user may fall by 2% of its control mean. The other metrics are read and reported, and the decision rule never reads them. They can explain a result, such as a rise in orders that came with fewer sessions, but they cannot ship or stop a test.
 
 The margins matter because they are the part of a plan that a team is tempted to set after the readout. A margin chosen once the numbers are in is a choice made after seeing a result, and the readout has to say so.
 
@@ -95,7 +95,7 @@ Chapter 3 settled the unit that is randomised, which for the reorder button and 
 
 Two sessions of one user are not independent draws of that user's behaviour, because the user's habits and spending appear in both. A test that counts each session as a separate observation has more observations than it has independent users. Its intervals are then too narrow, and it flags differences that are not there more often than its level promises.
 
-An A/A split gives both arms no change, so every difference that it finds is chance, and the number of times it flags one shows how often the test makes a false win. A run of A/A splits makes that count directly. Guess first how many of every 1,000 A/A splits a per-session analysis will call a win, when a 5% test should call about 50.
+An A/A test is an experiment in which both groups get the same version, so any difference it finds comes from chance or from a fault in the setup. Repeated, it shows how often the setup reports a winner when there is none. Here the fault to look for is an analysis in the wrong unit, and a run of A/A splits counts the false wins that it causes. Guess first how many of every 1,000 A/A splits a per-session analysis will call a win, when a 5% test should call about 50.
 
 [Example: wrong-unit-aa](../examples/wrong-unit-aa.py)
 

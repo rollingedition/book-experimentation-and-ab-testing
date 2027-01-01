@@ -12,7 +12,7 @@ Chance can't be settled by looking at the estimate alone. Another run of the sam
 
 ## Re-running the test shows how far an estimate moves {#the-spread-of-an-estimate}
 
-Chapter 1 built its interval from one run. The team gets one run, but the interval is a claim about many. The sampling distribution is the distribution of an estimate over re-runs of the same test on the same population. Its centre is where the estimate lands on average, and its width is how far a single run can wander from that centre.
+Chapter 1 built its interval from one run. The team gets one run, but the interval is a claim about many. A sampling distribution is the spread of values that an estimate would take over many repeats of the same study, with only chance differing between them. Its centre is the estimate's average, and its width shows how far from it a single run tends to land. Here the repeats are re-runs of the same test on the same population.
 
 To see the spread, this chapter re-runs the reorder-button test {{out:rerun-the-world:re-runs}} times on the same users. Each re-run deals them at random into two arms of {{out:rerun-the-world:n per arm}} and measures the difference in orders per user over the two weeks.
 
@@ -28,7 +28,7 @@ A team can't repeat the test, so the spread has to come from one run. Averaged o
 
 ## Standard error and the Welch test by hand {#standard-error-and-the-welch-test}
 
-The spread of the re-runs sets how wide an interval must be, and the standard error is the number that measures it from a single run. The standard error is the standard deviation of an estimate's sampling distribution; for a difference of two arm means, the square root of the sum of each arm's variance divided by its number of users.
+The spread of the re-runs sets how wide an interval must be, and one number measures it from a single run. A standard error is the standard deviation of an estimate across repeated samples: how far one estimate typically lands from the average of them all. For a mean of independent values, it's the standard deviation of the values divided by the square root of their number. In the last section's terms, it's the standard deviation of the estimate's sampling distribution. For a difference of two arm means, it's the square root of the sum of each arm's variance divided by its number of users.
 
 The intuition comes first. Each arm's mean is a guess built from its users. More users make the guess steadier, and more varied orders make it less steady. So the standard error takes each arm's variance, divides it by that arm's users, and combines the two. Each user is in one arm only, so no user has a partner in the other arm to be compared with. That is why the two arms' contributions add, and why the comparison is unpaired.
 
@@ -50,7 +50,7 @@ Both checks are asserted in the example, so a mismatch fails the run. The hand a
 
 The hand calculation ends in two numbers, an interval and a p-value, and both invite readings that the numbers don't support. A p-value looks like a verdict, and an interval looks like a range where the truth must be. The definitions that follow set out what each one measures, so the readings can be checked against them.
 
-The null hypothesis is a statistical test's starting assumption, usually that there is no real effect or difference, such as between two versions of a page. The test measures how surprising the data would be if that were true. Here the assumption is that the button does nothing to orders per user, and the data are the gap between the two arms. One number measures the surprise. The p-value is the probability, if the null hypothesis and the test's assumptions hold, of a difference at least as large as the one measured, in either direction.
+The null hypothesis is a statistical test's starting assumption, usually that there is no real effect or difference, such as between two versions of a page. The test measures how surprising the data would be if that were true. Here the assumption is that the button does nothing to orders per user, and the data are the gap between the two arms. One number measures the surprise. A p-value is the probability, if there were no real difference and the test's assumptions held, of measuring a difference at least as large as the one seen. A small one means that chance alone would rarely produce such a result. This book's p-values count a gap of that size in either direction.
 
 The significance level, written α (alpha), is the chance you accept, before running a test, of calling a difference real when there is none. It's the limit that a test's p-value is compared with, often 0.05. This book uses that value.
 
@@ -58,7 +58,9 @@ Significant, or statistically significant, describes a result that would be unli
 
 The interval answers a different question. A 95% confidence interval is a range of values around an estimate, computed so that, if the experiment were repeated many times, 95% of the ranges would contain the true value. A narrow interval means a precise estimate; a wide one means the data leave much open. Here the true value is the button's effect on orders per user, and the repeats are re-runs of its test.
 
-Two errors follow from the decision. A type I error calls a difference that isn't there; a type II error misses one that is. The type II error rate is written β, and power is one minus β. [Chapter 4](#size-a-test-before-it-starts) returns to the type II error, because sizing a test is the job of choosing how small a difference to catch.
+Two errors follow from the decision. A type I error is a false positive: a test finds a significant difference where there is none. When nothing has changed and the test's assumptions hold, the chance of one is the significance level, often 5%.
+
+A type II error is a false negative: a test finds no significant difference although there is one. It's more likely when the real difference is small or the data are few, so a result that isn't significant doesn't prove that nothing changed. The type II error rate is written β, and power is one minus β. [Chapter 4](#size-a-test-before-it-starts) returns to the type II error, because sizing a test is the job of choosing how small a difference to catch.
 
 The p-value and the interval each answer one question, and each invites a misreading as the other. The table sets the readings out.
 
