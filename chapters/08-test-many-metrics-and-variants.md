@@ -12,7 +12,7 @@ That readout will also cover the sessions and baskets the button moves and the c
 
 Guess before you run the example. Suppose a test reads twenty metrics and only two of them have a real effect. How often, among tests drawn from one run, would at least one of the other eighteen come out significant at 5%? A reader who answers "about one in twenty" is thinking of one metric.
 
-The test here is `twenty-metric-readout`, a planned test of 40,000 users over 14 days. Two of its metrics have planted effects: notifications opened per user, and favourites added per user. The other eighteen are null, which means the simulator gives them no effect. The family, the set of comparisons that one decision reports, is all twenty. The family-wise error rate is the chance of at least one false win among the tests read. For eighteen independent null tests at 5% each it is one minus 0.95 to the power eighteen, {{out:twenty-metrics:false-win chance for 18 independent null tests at 5% (formula)}}, which is far above 5%. The metrics in this test are not independent, since they share users and activity, so the example measures what happens to this run's metrics rather than applying that formula.
+The test here is `twenty-metric-readout`, a planned test of 40,000 users over 14 days. Two of its metrics have planted effects: notifications opened per user, and favourites added per user. The other eighteen are null, which means the simulator gives them no effect. The family, the set of comparisons that one decision reports, is all twenty. The family-wise error rate is the chance of at least one false positive among a group of significance tests that are read together. Unless each test is made stricter, it usually grows as more tests are read. For eighteen independent null tests at 5% each it is one minus 0.95 to the power eighteen, {{out:twenty-metrics:false-win chance for 18 independent null tests at 5% (formula)}}, which is far above 5%. The metrics in this test are not independent, since they share users and activity, so the example measures what happens to this run's metrics rather than applying that formula.
 
 [Example: twenty-metrics](../examples/twenty-metrics.py)
 
@@ -86,7 +86,7 @@ For `banner_b`, this test shows no difference that Holm can separate from chance
 
 ## Bandits against a fixed split {#bandits-against-a-fixed-split}
 
-A multi-armed bandit shifts traffic toward the arm that looks best as data arrives; Thompson sampling does it by drawing from each arm's posterior.
+A multi-armed bandit, in product testing, is a method that shifts users toward whichever version looks best so far, as results arrive. The aim is to lose less during the test than a fixed split would, but the final estimate is harder to trust. Thompson sampling is a bandit that picks each user's arm by drawing from each arm's posterior.
 
 Regret is the total outcome that a test loses by giving some users worse options, compared with giving everyone the best one from the start. Tests that shift users toward the better option as they learn aim to keep it low. This section counts it in orders, for a bandit and for a fixed split.
 
@@ -114,7 +114,7 @@ Use a fixed split when the team must defend the estimate with its bias and its i
 
 ## Effects in segments {#effects-in-segments}
 
-A heterogeneous treatment effect is one that differs between groups of users. A change may help new users and do nothing for returning ones, and a test's average can hide both. A team that looks for such groups after the test has run is searching, and a search across many groups finds some by chance, the way a search across many metrics does.
+A heterogeneous treatment effect is an effect that isn't the same for everyone, such as a change that helps new users and does nothing for returning ones. A single average over all users hides it. A team that looks for such groups after the test has run is searching, and a search across many groups finds some by chance, the way a search across many metrics does.
 
 The code takes the one A/A run of `aa-split`, where both arms run the same app, so no segment has a real effect. It takes random splits of that run's users, each user placed by a fair coin, and reads fifteen user segments on each split. The segments are groups such as the cities, the platforms, new or returning users, office or other users, and activity levels. One segment, new users, is named before the data, so it is tested once at 5%. The search covers all fifteen, uncorrected and with Holm.
 

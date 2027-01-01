@@ -16,7 +16,9 @@ The reorder button's question has two parts. How large a change would matter to 
 
 Think of an estimate as a number that moves from one run of the same test to the next, as [chapter 2](#tell-a-difference-from-noise) shows. A change that is large compared with that movement stands out. A change that is small compared with it does not stand out, however carefully the test is run. A sizing fixes how many users it takes for a change of a given size to stand out.
 
-Three terms carry the argument. Power is the chance that a test detects a true effect of a given size. The minimum detectable effect (MDE) is the smallest true effect that a test is sized to detect at its power and level. The level, written α, is defined in [chapter 2](#tell-a-difference-from-noise), and this chapter keeps it at 5%. The power is one minus β, where β is the type II error rate that chapter 2 also defines.
+Three terms carry the argument. Power, in statistics, is the chance that a test detects a real effect of a given size. It grows with the number of independent observations, and a test with low power will often miss an effect that is there. It is one minus β, where β is the type II error rate that [chapter 2](#tell-a-difference-from-noise) defines.
+
+The minimum detectable effect (MDE) is the smallest real effect that a test, given its size and significance level, has a good chance of detecting, usually 80%. Choosing it first lets a team work out how many users the test needs. The level, written α, is also defined in chapter 2. This chapter keeps it at 5% and sizes at 80% power.
 
 The third term is what a sizing usually solves for. The sample size is the number of users or items in an experiment, given for each group or in total, so check which. It should be chosen beforehand, large enough to give the test a good chance of detecting the smallest effect that would matter. In this book's sizing, it is the number of users per arm that gives the test that power at that MDE.
 
@@ -108,7 +110,11 @@ A longer test changes the window, so the plan reads its mean and standard deviat
 
 A test with too few users for its MDE can still come out significant, and when it does, its estimate is likely to be too large. Make a guess first: among the significant results from 2,500 users per arm, how far past the true effect will the average one land?
 
-Two errors name what happens. Among significant results, a type M error is an estimate that exaggerates the true effect, and a type S error one with the wrong sign. The exaggeration is measured as the mean significant estimate, using the signed estimates, divided by the true effect, so a value of 2 means that the significant estimates average twice the effect. Gelman and Carlin's exaggeration ratio averages their absolute values, and the two differ only when some estimates have the wrong sign. [Gelman and Carlin (2014)](https://doi.org/10.1177/1745691614551642) define both errors for significant results and show that exaggeration grows as power falls. The [Primer](https://rollingedition.com/primer-on-search-relevance/s/size-tests-with-power) quotes Kohavi and colleagues to the same effect: a significant finding from a low-power test is likely to highly exaggerate the effect's size.
+Two errors name what happens. A type M error, where M stands for magnitude, is a statistically significant estimate that exaggerates the true effect. The lower a test's power, the larger the exaggeration tends to be, so a win from a small test usually promises too much. The exaggeration is measured as the mean significant estimate, using the signed estimates, divided by the true effect, so a value of 2 means that the significant estimates average twice the effect.
+
+A type S error, where S stands for sign, is a statistically significant estimate that points the wrong way, such as a gain from a change that does harm. It's rare when a test has enough users, and becomes more likely as the test's power falls.
+
+[Gelman and Carlin (2014)](https://doi.org/10.1177/1745691614551642) define both errors for significant results and show that exaggeration grows as power falls. Their exaggeration ratio averages the estimates' absolute values, so it differs from this book's only when some estimates have the wrong sign. The [Primer](https://rollingedition.com/primer-on-search-relevance/s/size-tests-with-power) quotes Kohavi and colleagues to the same effect: a significant finding from a low-power test is likely to highly exaggerate the effect's size.
 
 The mechanism is short. A small test is significant only when its estimate happens to be large, so the estimates that clear the threshold are the large ones. The simulation shows how large.
 

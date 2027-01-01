@@ -9,14 +9,14 @@ context = "experimentation"                  # the context of every concept belo
 [[concepts]]
 id = "experiment"
 term = "Experiment"
-definition = "An experiment is a planned test of one change, written down before its data, in which who gets the change is left to chance."
+definition = "An experiment, in product work, is a planned test in which a change is given to some users, or some cities, chosen at random. The groups then differ only by the change and by chance, so comparing them gives an estimate of what the change does."
 section = "the-app-and-the-question"
 
 [[concepts]]
 id = "ab-test"
 term = "A/B test"
 aliases = ["controlled experiment"]
-definition = "An A/B test, or controlled experiment, assigns users at random to the unchanged app or to the change, and compares a metric chosen before the test starts."
+definition = "An A/B test, or controlled experiment, compares two versions of something, such as a web page, by giving each to a random share of the users and measuring the same thing for both. Because the shares are random, a difference larger than chance would explain can be put down to the change."
 section = "the-app-and-the-question"
 
 [concepts.relations]
@@ -115,7 +115,7 @@ prerequisite-of = ["decision-rule"]
 [[concepts]]
 id = "sampling-distribution"
 term = "Sampling distribution"
-definition = "The sampling distribution is the distribution of an estimate over re-runs of the same test on the same population."
+definition = "A sampling distribution is the spread of values that an estimate would take over many repeats of the same study, with only chance differing between them. Its centre is the estimate's average, and its width shows how far from it a single run tends to land."
 section = "the-spread-of-an-estimate"
 example = "rerun-the-world"
 
@@ -125,7 +125,7 @@ prerequisite-of = ["standard-error"]
 [[concepts]]
 id = "standard-error"
 term = "Standard error"
-definition = "The standard error is the standard deviation of an estimate's sampling distribution; for a difference of two arm means, the square root of the sum of each arm's variance divided by its number of users."
+definition = "A standard error is the standard deviation of an estimate across repeated samples: how far one estimate typically lands from the average of them all. For a mean of independent values, it's the standard deviation of the values divided by the square root of their number."
 section = "standard-error-and-the-welch-test"
 example = "t-test-by-hand"
 
@@ -145,7 +145,7 @@ prerequisite-of = ["p-value"]
 [[concepts]]
 id = "p-value"
 term = "p-value"
-definition = "The p-value is the probability, if the null hypothesis and the test's assumptions hold, of a difference at least as large as the one measured, in either direction."
+definition = "A p-value is the probability, if there were no real difference and the test's assumptions held, of measuring a difference at least as large as the one seen. A small one means that chance alone would rarely produce such a result."
 section = "what-an-interval-and-a-p-value-say"
 
 [concepts.relations]
@@ -188,7 +188,7 @@ contrasts-with = ["p-value"]
 [[concepts]]
 id = "type-i-error"
 term = "Type I error"
-definition = "A type I error calls a difference that isn't there"
+definition = "A type I error is a false positive: a test finds a significant difference where there is none. When nothing has changed and the test's assumptions hold, the chance of one is the significance level, often 5%."
 section = "what-an-interval-and-a-p-value-say"
 
 [concepts.relations]
@@ -200,7 +200,7 @@ contrasts-with = ["type-ii-error"]
 id = "type-ii-error"
 term = "Type II error"
 aliases = ["type II error rate"]
-definition = "A type I error calls a difference that isn't there; a type II error misses one that is."
+definition = "A type II error is a false negative: a test finds no significant difference although there is one. It's more likely when the real difference is small or the data are few, so a result that isn't significant doesn't prove that nothing changed."
 section = "what-an-interval-and-a-p-value-say"
 
 [[concepts]]
@@ -256,20 +256,20 @@ section = "who-counts-as-in-the-test"
 [[concepts]]
 id = "trigger"
 term = "Trigger"
-definition = "A trigger is a condition that limits analysis to users the change can affect."
+definition = "A trigger, in an experiment, is a condition that users must meet to be counted in the analysis, such as opening the page that changed. It leaves out those whom the change couldn't have affected, whose results would only dilute the effect and add noise. The change mustn't affect who meets it."
 section = "who-counts-as-in-the-test"
 
 [[concepts]]
 id = "layer"
 term = "Layer"
-definition = "A layer is a set of experiments that share one salt and take separate ranges of its buckets, so no user is in two of them."
+definition = "A layer, in online experiments, is a group of tests that share out the users, so that no user is in two of them. Tests in different layers split the same users independently, so many can run at once."
 section = "who-counts-as-in-the-test"
 
 [[concepts]]
 id = "sample-ratio-mismatch"
 term = "Sample-ratio mismatch"
 aliases = ["SRM"]
-definition = "A sample-ratio mismatch is a split whose counts differ from the planned shares by more than chance allows."
+definition = "A sample-ratio mismatch (SRM) is when an experiment's group sizes differ from the planned split by more than chance explains, such as 52/48 instead of 50/50 over many users. It signals a fault, so the results shouldn't be trusted until the cause is known."
 section = "check-the-split"
 example = "srm-check"
 
@@ -291,7 +291,7 @@ close-to = ["causal-inference/intention-to-treat-effect"]
 [[concepts]]
 id = "ramp-up"
 term = "Ramp-up"
-definition = "A ramp-up gives the change to a growing share of users in steps, checking each step before the next."
+definition = "A ramp-up is the release of a change to a growing share of users in steps, such as 1%, then 5%, then half, with a check at each step before the next. A fault caught at an early step reaches few people."
 section = "ramp-up-in-steps"
 example = "ramp-catches-crash"
 
@@ -301,7 +301,7 @@ example = "ramp-catches-crash"
 id = "minimum-detectable-effect"
 term = "Minimum detectable effect"
 aliases = ["MDE"]
-definition = "The minimum detectable effect (MDE) is the smallest true effect that a test is sized to detect at its power and level."
+definition = "The minimum detectable effect (MDE) is the smallest real effect that a test, given its size and significance level, has a good chance of detecting, usually 80%. Choosing it first lets a team work out how many users the test needs."
 section = "what-a-test-must-detect"
 
 [concepts.relations]
@@ -310,7 +310,7 @@ implemented-by = ["tea-tasting"]
 [[concepts]]
 id = "power"
 term = "Power"
-definition = "Power is the chance that a test detects a true effect of a given size."
+definition = "Power, in statistics, is the chance that a test detects a real effect of a given size. It grows with the number of independent observations, and a test with low power will often miss an effect that is there."
 section = "what-a-test-must-detect"
 example = "power-by-simulation"
 
@@ -333,14 +333,14 @@ implemented-by = ["statsmodels"]
 id = "type-m-error"
 term = "Type M error"
 aliases = ["exaggeration"]
-definition = "Among significant results, a type M error is an estimate that exaggerates the true effect"
+definition = "A type M error, where M stands for magnitude, is a statistically significant estimate that exaggerates the true effect. The lower a test's power, the larger the exaggeration tends to be, so a win from a small test usually promises too much."
 section = "underpowered-tests-exaggerate"
 example = "underpowered-wins"
 
 [[concepts]]
 id = "type-s-error"
 term = "Type S error"
-definition = "Among significant results, a type M error is an estimate that exaggerates the true effect, and a type S error one with the wrong sign."
+definition = "A type S error, where S stands for sign, is a statistically significant estimate that points the wrong way, such as a gain from a change that does harm. It's rare when a test has enough users, and becomes more likely as the test's power falls."
 section = "underpowered-tests-exaggerate"
 example = "underpowered-wins"
 
@@ -349,7 +349,7 @@ example = "underpowered-wins"
 [[concepts]]
 id = "metric"
 term = "Metric"
-definition = "A metric is a number that a test computes for each arm, from a definition written down before the test."
+definition = "A metric, in an experiment, is a number computed in the same way for every group, such as orders per user, so that the groups can be compared on it. Its definition is written down before the test, so that the results can't shape what is measured."
 section = "one-primary-metric-decided-first"
 
 [concepts.relations]
@@ -358,7 +358,7 @@ measured-from = ["arm"]
 [[concepts]]
 id = "margin"
 term = "Margin"
-definition = "A margin is how far a guardrail may move the wrong way before the team treats the change as harm."
+definition = "A margin, in an experiment, is the largest worsening that a team will accept in a metric it watches for harm, such as page load time. It's set before the data arrive, so that the result can't influence it."
 section = "one-primary-metric-decided-first"
 
 [concepts.relations]
@@ -380,7 +380,7 @@ implemented-by = ["tea-tasting"]
 id = "a-a-test"
 term = "A/A test"
 aliases = ["A/A split"]
-definition = "An A/A split gives both arms no change, so every difference that it finds is chance, and the number of times it flags one shows how often the test makes a false win."
+definition = "An A/A test is an experiment in which both groups get the same version, so any difference it finds comes from chance or from a fault in the setup. Repeated, it shows how often the setup reports a winner when there is none."
 section = "the-unit-of-analysis"
 example = "wrong-unit-aa"
 
@@ -443,7 +443,7 @@ computed-from = ["covariate"]
 [[concepts]]
 id = "peeking"
 term = "Peeking"
-definition = "Peeking is checking an experiment's results while it is still running and stopping as soon as they look significant. Each extra look is another chance to be fooled by noise, so false positives become more common."
+definition = "Peeking is checking an experiment's results while it is still running and stopping as soon as they look significant, with a test planned for a single look. Each extra look is another chance to be fooled by noise, so false positives become more common."
 section = "peeking-at-an-a-a-test"
 example = "peeking-aa"
 
@@ -453,7 +453,7 @@ prerequisite-of = ["group-sequential-test"]
 [[concepts]]
 id = "group-sequential-test"
 term = "Group-sequential test"
-definition = "A group-sequential test fixes a few looks and gives each one a boundary: a critical value that the test statistic has to pass for the test to stop there."
+definition = "A group-sequential test is a statistical test whose results are read at a few planned times, and that stops early if a reading passes the limit set for it. The limits keep the chance of a false positive, over all the readings together, at the chosen level."
 section = "planned-looks-and-alpha-spending"
 example = "group-sequential"
 
@@ -499,7 +499,7 @@ contrasts-with = ["p-value"]
 [[concepts]]
 id = "winners-curse"
 term = "Winner's curse"
-definition = "Among many tests, the largest raw effects are, on average, too large, because a large raw effect is often one whose noise was also large."
+definition = "The winner's curse is the tendency of the best of many measured results to look better than it is, because the one that came out on top was probably also helped by luck. Measured again on new data, it usually drops."
 section = "a-prior-from-many-tests"
 example = "upworthy-prior"
 
@@ -511,7 +511,7 @@ close-to = ["model-evaluation/winners-curse"]
 [[concepts]]
 id = "family-wise-error-rate"
 term = "Family-wise error rate"
-definition = "The family-wise error rate is the chance of at least one false win among the tests read."
+definition = "The family-wise error rate is the chance of at least one false positive among a group of significance tests that are read together. Unless each test is made stricter, it usually grows as more tests are read."
 section = "twenty-metrics-give-false-wins"
 example = "twenty-metrics"
 
@@ -553,7 +553,7 @@ broader = ["arm"]
 [[concepts]]
 id = "multi-armed-bandit"
 term = "Multi-armed bandit"
-definition = "A multi-armed bandit shifts traffic toward the arm that looks best as data arrives"
+definition = "A multi-armed bandit, in product testing, is a method that shifts users toward whichever version looks best so far, as results arrive. The aim is to lose less during the test than a fixed split would, but the final estimate is harder to trust."
 section = "bandits-against-a-fixed-split"
 example = "bandit-vs-fixed"
 
@@ -573,7 +573,7 @@ measured-from = ["arm"]
 [[concepts]]
 id = "heterogeneous-treatment-effect"
 term = "Heterogeneous treatment effect"
-definition = "A heterogeneous treatment effect is one that differs between groups of users."
+definition = "A heterogeneous treatment effect is an effect that isn't the same for everyone, such as a change that helps new users and does nothing for returning ones. A single average over all users hides it."
 section = "effects-in-segments"
 example = "segment-search"
 
@@ -585,7 +585,7 @@ contrasts-with = ["causal-inference/average-treatment-effect"]
 [[concepts]]
 id = "novelty-effect"
 term = "Novelty effect"
-definition = "A novelty effect starts high and fades as users get used to a change"
+definition = "A novelty effect is the part of a change's effect that comes from its being new: it starts high and fades as users get used to it. A test that ends too early can then overstate what the change will do in the long run."
 section = "novelty-and-primacy"
 example = "effect-by-exposure-day"
 
@@ -604,7 +604,7 @@ contrasts-with = ["surrogate-metric"]
 [[concepts]]
 id = "surrogate-metric"
 term = "Surrogate metric"
-definition = "a surrogate metric is a short-term measure chosen because it predicts a long-term one"
+definition = "A surrogate metric is a short-term measure chosen to stand in for a long-term outcome that takes too long to observe, such as early activity for a year's spending. It's a sound guide only if a change's effect on it predicts the effect on the outcome."
 section = "holdouts-and-surrogates"
 
 [concepts.relations]
@@ -623,7 +623,7 @@ prerequisite-of = ["surrogate-metric"]
 id = "interference"
 term = "Interference"
 context = "causal-inference"
-definition = "Interference is one user's arm changing another user's outcome"
+definition = "Interference, in an experiment, is when one user's outcome depends on which version other users get, such as when they share the same couriers. Comparing the groups then may not show what giving the change to everyone would do."
 section = "users-who-share-couriers"
 
 [[concepts]]
@@ -651,7 +651,7 @@ contrasts-with = ["causal-inference/difference-in-differences", "causal-inferenc
 id = "global-effect"
 term = "Global effect"
 context = "causal-inference"
-definition = "The global effect is the difference between everyone treated and everyone in control."
+definition = "The global effect, in an experiment, is the difference between the average outcome if everyone got the change and the average if nobody did. It's what launching to everyone would do, and a test that treats only some users can miss it when users affect one another."
 section = "the-user-level-estimate"
 example = "user-level-vs-global"
 
@@ -734,7 +734,7 @@ contrasts-with = ["online-evaluation"]
 id = "online-evaluation"
 term = "Online evaluation"
 context = "model-evaluation"
-definition = "Online evaluation runs the model on users, assigned at random, and reads what they do."
+definition = "Online evaluation measures a model by what real users do when it serves them, such as whether they buy. Comparing two models fairly takes randomisation, usually of users, as in an A/B test."
 section = "offline-accuracy-against-online-effect"
 example = "offline-vs-online"
 
@@ -754,7 +754,7 @@ measured-from = ["covariate", "causal-inference/standardised-mean-difference"]
 [[concepts]]
 id = "autonomy"
 term = "Autonomy"
-definition = "Autonomy means respecting a person's right to make their own choice."
+definition = "Autonomy, in the ethics of experiments on people, is the principle that a person's right to make their own choices should be respected. A test puts it at risk when people don't know that they are in it or can't opt out."
 section = "experiments-on-people"
 
 [[concepts]]
@@ -770,7 +770,7 @@ computed-from = ["posterior"]
 [[concepts]]
 id = "expected-loss"
 term = "Expected loss"
-definition = "the expected loss of choosing the treatment, which is the average amount, over the posterior, by which that choice would be wrong"
+definition = "Expected loss, in a Bayesian test, is the average amount by which the chosen version would turn out worse than the other, given the data and a prior belief. Where the chosen version is the better one, the loss counts as zero."
 section = "reading-the-odds"
 example = "beta-binomial"
 
